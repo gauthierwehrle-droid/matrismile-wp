@@ -74,7 +74,7 @@ def equipe_une(pfx, nom_section, titre="Les praticiens du cabinet", surtitre=Non
     """Module équipe : vignettes de portraits à gauche, fiche du praticien à la une à droite (survol ou clic)."""
     vignettes, fiches = [], []
     for i, n in enumerate(C.PRATICIENS):
-        vignettes.append(f'<li><button type="button" class="equipe-une__vignette" data-fiche="{i}" aria-label="{escape(n)}"><img src="{C.portrait(C.PORTRAIT_UNIQUE, 200, 200)}" alt=""></button></li>')
+        vignettes.append(f'<li><button type="button" class="equipe-une__vignette" data-fiche="{i}"><span class="equipe-une__cadre"><img src="{C.portrait(C.PORTRAIT_UNIQUE, 320, 400)}" alt=""></span><span class="equipe-une__nom">{escape(n)}</span></button></li>')
         fiches.append(f'<article class="equipe-une__fiche" data-fiche="{i}"{"" if i == 0 else " hidden"}><img class="equipe-une__photo" src="{C.portrait(C.PORTRAIT_UNIQUE, 720, 860)}" alt="" loading="lazy">'
                       f'<div class="equipe-une__texte"><p class="equipe-une__role">Chirurgien-dentiste</p><h3>{escape(n)}</h3>'
                       f'<p>Formation et parcours : <mark class="a-confirmer">[à compléter avec le cabinet]</mark></p>'

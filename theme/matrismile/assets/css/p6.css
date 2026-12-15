@@ -246,4 +246,5 @@ html:has(.p6) { overflow-x: clip; }
 .p6 .equipe-une__intro > p:not([class]) { max-width: 50ch; }
 .p6 .equipe-une__texte h3 { font-weight: 400; font-size: 1.9rem; }
 .p6 .equipe-une__role { font-weight: 600; letter-spacing: .16em; }
-.p6 .equipe-une__vignette { border-color: #fff; }
+.p6 .equipe-une { --eu-vignette: 16px; }
+.p6 .equipe-une__nom { font-family: var(--police-titre); font-weight: 400; font-size: 1rem; }
