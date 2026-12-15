@@ -118,7 +118,9 @@
 .p3-panneau::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 42, 41, .95), rgba(8, 42, 41, .2) 70%); }
 .p3-panneau__texte { position: absolute; inset: auto 0 0; padding: 1.5rem; }
 .p3-panneau__n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; margin-bottom: .9rem !important; }
-.p3-panneau h3 { font-size: 1.35rem; white-space: nowrap; }
+.p3-panneau h3 { font-size: 1.35rem; line-height: 1.15; text-wrap: balance; }
+.p3-panneau:not(:first-child) h3 { font-size: 1.1rem; }
+.p3-panneaux:hover .p3-panneau:hover h3 { font-size: 1.35rem; }
 .p3-panneau__texte p:last-child { margin-top: .4rem; color: rgba(255, 255, 255, .85); max-width: 36ch; opacity: 0; transition: opacity .4s; }
 .p3-panneau:first-child .p3-panneau__texte p:last-child, .p3-panneaux:hover .p3-panneau:hover .p3-panneau__texte p:last-child { opacity: 1; }
 .p3-panneaux:hover .p3-panneau:first-child:not(:hover) .p3-panneau__texte p:last-child { opacity: 0; }
