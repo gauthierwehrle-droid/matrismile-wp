@@ -137,7 +137,7 @@ def proposition_1():
     m.append(groupe([
         groupe([
             groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT)), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p1-equipe__texte"),
-            groupe([brut(f'<ul class="p1-portraits">{cartes}</ul>'), p("Portraits génériques d'illustration, remplacés par ceux de l'équipe après la séance photo.", "p1-equipe__note")], "p1-equipe__visages"),
+            groupe([brut(f'<ul class="p1-portraits">{cartes}</ul>'), None], "p1-equipe__visages"),
         ], "p1-equipe__dedans dedans"),
     ], "p1-equipe", "section", "6. L'équipe"))
 
@@ -226,7 +226,7 @@ def proposition_2():
     m.append(groupe([
         groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT))], "p2-equipe__tete"),
         brut(f'<ul class="p2-portraits">{portraits}</ul>'),
-        groupe([p(C.NOTE_PORTRAITS, "p2-note"), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p2-equipe__pied"),
+        groupe([boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p2-equipe__pied"),
     ], "p2-equipe dedans", "section", "6. L'équipe"))
 
     icos = ["camera", "ecran", "usinage", "pose"]
@@ -306,7 +306,6 @@ def proposition_3():
     m.append(groupe([
         groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT)), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p3-equipe__tete dedans"),
         brut(f'<div class="p3-defile">{bande()}{bande(True)}</div>'),
-        p(C.NOTE_PORTRAITS, "p3-note dedans"),
     ], "p3-equipe", "section", "6. L'équipe"))
 
     photos = ["scan", "ecran", "prothese", "levres"]
@@ -386,12 +385,12 @@ def proposition_4():
     ], "p4-soins dedans", "section", "5. Nos soins"))
 
     cartes = "".join(f'<li class="p4-membre"><span class="p4-membre__visage"><img src="{C.portrait(C.PORTRAITS[i], 480, 480)}" alt="" loading="lazy"></span><strong>{escape(n)}</strong><span>Chirurgien-dentiste</span></li>' for i, n in enumerate(C.PRATICIENS))
-    cartes += f'<li class="p4-membre p4-membre--equipe"><span class="p4-membre__visage"><img src="{C.photo(C.PH["duo"], 480, 480)}" alt="" loading="lazy"></span><strong>Assistantes et secrétariat</strong><span>Reine-Claude et l\'équipe d\'accueil</span></li>'
+    cartes += f'<li class="p4-membre p4-membre--equipe"><span class="p4-membre__visage"><img src="{C.portrait(C.PORTRAIT_UNIQUE, 480, 480)}" alt="" loading="lazy"></span><strong>Assistantes et secrétariat</strong><span>Reine-Claude et l\'équipe d\'accueil</span></li>'
     m.append(groupe([
         groupe([groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT))], "p4-equipe__intro"),
                 brut(f'<div class="p4-fleches"><button type="button" data-sens="precedent" aria-label="Précédent">{icone("fleche", "ico", 20)}</button><button type="button" data-sens="suivant" aria-label="Suivant">{icone("fleche", "ico", 20)}</button></div>')], "p4-equipe__tete"),
         brut(f'<div class="defilement__piste"><ul class="p4-membres">{cartes}</ul></div>'),
-        groupe([p(C.NOTE_PORTRAITS, "p4-note"), lien_fleche(*C.EQUIPE_BTN)], "p4-equipe__pied"),
+        groupe([lien_fleche(*C.EQUIPE_BTN)], "p4-equipe__pied"),
     ], "p4-equipe dedans defilement", "section", "6. L'équipe").replace('<section class="wp-block-group p4-equipe dedans defilement">', '<section class="wp-block-group p4-equipe dedans defilement">', 1))
 
     icos = ["camera", "ecran", "usinage", "pose"]
@@ -486,7 +485,7 @@ def proposition_5():
     m.append(groupe([
         groupe([p("L'équipe", "p5-surtitre"), h("Les praticiens du cabinet"), p(escape(C.EQUIPE_TXT)),
                 brut(f'<ul class="p5-vignettes" role="list">{"".join(vignettes)}</ul>'),
-                p(C.NOTE_PORTRAITS, "p5-note"), lien_fleche(*C.EQUIPE_BTN)], "p5-equipe__texte"),
+                lien_fleche(*C.EQUIPE_BTN)], "p5-equipe__texte"),
         brut(f'<div class="p5-fiches" data-fiches>{"".join(fiches)}</div>'),
     ], "p5-equipe dedans", "section", "4. L'équipe"))
 
@@ -555,12 +554,12 @@ def proposition_6():
     membres = "".join(
         f'<li class="p6-membre"><span class="p6-membre__photo"><img src="{C.portrait(equipe[i], 560, 700)}" alt="" loading="lazy"><a class="p6-membre__lien" href="/equipe/">Voir la présentation</a></span>'
         f'<strong>{escape(n)}</strong><span>Chirurgien-dentiste</span></li>' for i, n in enumerate(C.PRATICIENS))
-    membres += f'<li class="p6-membre"><span class="p6-membre__photo"><img src="{ph(C.PH["duo"], 560, 700)}" alt="" loading="lazy"><a class="p6-membre__lien" href="/equipe/">Voir la présentation</a></span><strong>Assistantes et secrétariat</strong><span>Reine-Claude et l\'équipe d\'accueil</span></li>'
+    membres += f'<li class="p6-membre"><span class="p6-membre__photo"><img src="{C.portrait(C.PORTRAIT_UNIQUE, 560, 700)}" alt="" loading="lazy"><a class="p6-membre__lien" href="/equipe/">Voir la présentation</a></span><strong>Assistantes et secrétariat</strong><span>Reine-Claude et l\'équipe d\'accueil</span></li>'
     m.append(groupe([
         groupe([groupe([p("L'équipe", "p6-surtitre"), h("Six praticiens, <em>une même exigence</em>"), p(escape(C.EQUIPE_TXT))], "p6-equipe__intro"),
                 brut(f'<div class="p6-fleches"><button type="button" data-sens="precedent" aria-label="Précédent">{icone("fleche", "ico", 20)}</button><button type="button" data-sens="suivant" aria-label="Suivant">{icone("fleche", "ico", 20)}</button></div>')], "p6-equipe__tete"),
         brut(f'<div class="defilement__piste"><ul class="p6-membres">{membres}</ul></div>'),
-        groupe([p(C.NOTE_PORTRAITS, "p6-note"), lien_fleche(*C.EQUIPE_BTN)], "p6-equipe__pied"),
+        groupe([lien_fleche(*C.EQUIPE_BTN)], "p6-equipe__pied"),
     ], "p6-equipe dedans defilement", "section", "3. L'équipe"))
 
     tuiles_ph = {"esthetique": "sourire", "prothese-fixe": "prothese", "prothese-amovible": "examen", "implant": "implant", "gencive": "miroir", "canal": "radio"}

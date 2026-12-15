@@ -160,3 +160,8 @@ NOTE_PORTRAITS = "Portraits génériques d'illustration, remplacés par ceux de 
 
 def portrait(ident, w=480, h=600):
     return f"https://images.unsplash.com/photo-{ident}?w={w}&h={h}&fit=crop&crop=faces&q=75&auto=format"
+
+# Décision de Gauthier (15/12) : un seul portrait générique, le même pour tous les membres de l'équipe, sur toutes les propositions.
+PORTRAIT_UNIQUE = "1729162128021-f37dca3ff30d"
+PORTRAITS = [PORTRAIT_UNIQUE] * 6
+PORTRAITS_B = [PORTRAIT_UNIQUE] * 6
