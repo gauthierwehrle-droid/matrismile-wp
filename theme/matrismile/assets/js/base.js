@@ -1,4 +1,4 @@
-/* Matrismile : interactions communes aux 4 propositions (sans bibliothèque). */
+/* Matrismile : interactions communes aux 6 propositions (sans bibliothèque). */
 (function () {
 	'use strict';
 	var doc = document.documentElement;

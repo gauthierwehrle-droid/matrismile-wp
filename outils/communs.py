@@ -1,4 +1,4 @@
-"""Éléments partagés par les 4 propositions : icônes, en-tête (menu réel), pied de page."""
+"""Éléments partagés par les 6 propositions : icônes, en-tête (menu réel), pied de page."""
 from html import escape
 
 import contenu as C

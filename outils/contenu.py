@@ -149,3 +149,14 @@ PORTRAITS = [
     "1729162128021-f37dca3ff30d", "1594824476967-48c8b964273f", "1622253692010-333f2da6031d",
     "1559839734-2b71ea197ec2", "1756699279298-c89cdef354ab", "1678695972687-033fa0bdbac9",
 ]
+
+# Second jeu de portraits (propositions 5 et 6).
+PORTRAITS_B = [
+    "1770134223774-13b735e29201", "1792793534631-f8b6d0027e91", "1580489944761-15a19d654956",
+    "1667133295308-9ef24f71952e", "1644335326474-544fbcf8855f", "1756699279298-c89cdef354ab",
+]
+NOTE_PORTRAITS = "Portraits génériques d'illustration, remplacés par ceux de l'équipe après la séance photo."
+
+
+def portrait(ident, w=480, h=600):
+    return f"https://images.unsplash.com/photo-{ident}?w={w}&h={h}&fit=crop&crop=faces&q=75&auto=format"

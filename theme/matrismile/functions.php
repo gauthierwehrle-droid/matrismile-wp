@@ -1,8 +1,8 @@
 <?php
 /**
- * Thème Matrismile : version de présentation des 4 propositions de page d'accueil.
+ * Thème Matrismile : version de présentation des 6 propositions de page d'accueil.
  *
- * La proposition affichée est réglée par l'option « matrismile_proposition » (1 à 4),
+ * La proposition affichée est réglée par l'option « matrismile_proposition » (1 à 6),
  * écrite par le blueprint WordPress Playground. En-tête, pied de page, feuille de
  * style et logo suivent la proposition choisie.
  *
@@ -11,10 +11,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Numéro de la proposition active (1 à 4). */
+/** Numéro de la proposition active (1 à 6). */
 function matrismile_proposition() {
 	$n = (int) get_option( 'matrismile_proposition', 1 );
-	return ( $n >= 1 && $n <= 4 ) ? $n : 1;
+	return ( $n >= 1 && $n <= 6 ) ? $n : 1;
 }
 
 add_action( 'after_setup_theme', function () {

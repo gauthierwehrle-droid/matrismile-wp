@@ -161,3 +161,8 @@
 /* Pied */
 .p3 .pied { background: var(--sarcelle-2); color: #CFDDF0; }
 .p3 .pied__titre { color: #A9CFFF; }
+
+/* Portraits génériques d'illustration */
+.p3-visage { overflow: hidden; }
+.p3-visage img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--sortie); }
+.p3-defile__liste li:hover .p3-visage img { scale: 1.05; }

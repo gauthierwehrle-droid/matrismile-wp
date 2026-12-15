@@ -37,7 +37,7 @@ function matrismile_demo_pages() {
 /** Installe le contenu. Appelé par le blueprint, ou à l'activation. */
 function matrismile_demo_installer( $proposition = null ) {
 	$n = $proposition ? (int) $proposition : (int) get_option( 'matrismile_proposition', 1 );
-	$n = ( $n >= 1 && $n <= 4 ) ? $n : 1;
+	$n = ( $n >= 1 && $n <= 6 ) ? $n : 1;
 	update_option( 'matrismile_proposition', $n );
 
 	// Le contenu contient des icônes SVG (blocs HTML) : sans utilisateur

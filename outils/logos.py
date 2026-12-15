@@ -1,4 +1,4 @@
-"""Logos des 4 propositions, en SVG vectorisé (texte converti en tracés).
+"""Logos des 6 propositions, en SVG vectorisé (texte converti en tracés).
 
 Les tracés des lettres sont calculés depuis les polices du thème (licence OFL),
 pour que le logo s'affiche à l'identique partout, sans dépendre d'une police.
@@ -133,9 +133,49 @@ def icone4():
     return _svg("0 0 52 52", f'<rect width="52" height="52" rx="12" fill="#F4F8FB"/>' + marque4(), "Matrismile")
 
 
+
+# ---------------------------------------------------------------- 5. Clarté
+
+def marque5(fond="#0C2D57", dent="#FFFFFF", eclat="#6FB3F0"):
+    # Une dent pleine dans un disque, et un éclat : la propreté, la lumière.
+    return (f'<circle cx="24" cy="24" r="24" fill="{fond}"/>'
+            f'<g transform="translate(9.6 9.2) scale(1.2)"><path d="{DENT}" fill="{dent}"/></g>'
+            f'<path d="M37.5 6.5l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4Z" fill="{eclat}"/>')
+
+
+def logo5(encre="#0C2D57", accent="#2A7BD3", marque=None):
+    mot1, w1 = texte("Matri", "plus-jakarta-sans-latin-700-normal.woff2", 30, 60, 33, espacement=-0.6)
+    mot2, w2 = texte("smile", "plus-jakarta-sans-latin-700-normal.woff2", 30, 60 + w1 - 0.6, 33, espacement=-0.6)
+    corps = (marque or marque5()) + f'<path d="{mot1}" fill="{encre}"/><path d="{mot2}" fill="{accent}"/>'
+    return _svg(f"0 0 {62 + w1 + w2:.0f} 48", corps, "Matrismile")
+
+
+def icone5():
+    return _svg("0 0 48 48", marque5(), "Matrismile")
+
+
+# ---------------------------------------------------------------- 6. Prestige
+
+def logo6(encre="#0A1F3C", accent="#2F6DB5", fin="#8A9BB3"):
+    mot, w = texte("Matrismile", "fraunces-latin-500-normal.woff2", 38, 0, 36, espacement=-0.4)
+    debut, wd = texte("Matri", "fraunces-latin-500-normal.woff2", 38, 0, 36, espacement=-0.4)
+    x0, x1 = wd + 3, w - 4
+    arc = f'<path d="M{x0:.1f} 44 Q{(x0 + x1) / 2:.1f} 52 {x1:.1f} 44" fill="none" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>'
+    st, ws = texte("CABINET DENTAIRE", "plus-jakarta-sans-latin-600-normal.woff2", 8.2, w / 2, 64, espacement=2.6, ancre="middle")
+    corps = f'<path d="{mot}" fill="{encre}"/>{arc}<path d="{st}" fill="{fin}"/>'
+    return _svg(f"-2 0 {w + 4:.0f} 68", corps, "Matrismile, cabinet dentaire")
+
+
+def icone6(fond="#0A1F3C", encre="#FFFFFF", accent="#6FA3E0"):
+    m, _ = texte("m", "fraunces-latin-500-normal.woff2", 40, 32, 36, ancre="middle")
+    return _svg("0 0 64 64", f'<rect width="64" height="64" rx="16" fill="{fond}"/><path d="{m}" fill="{encre}"/>'
+                f'<path d="M21 45 Q32 52 43 45" fill="none" stroke="{accent}" stroke-width="2.4" stroke-linecap="round"/>', "Matrismile")
+
 LOGOS = {
     1: (logo1, icone1, {"clair": lambda: logo1("#F3EFE8", "#B9CBC6")}),
     2: (logo2, icone2, {"clair": lambda: logo2()}),
     3: (logo3, icone3, {"clair": lambda: logo3("#F5F9FD", sarcelle="#2A6FD6")}),
     4: (logo4, icone4, {"clair": lambda: logo4("#F4F8FB", "#BFE3F2", marque=marque4("#0B7FB8", "#E4F2F9"))}),
+    5: (logo5, icone5, {"clair": lambda: logo5("#FFFFFF", "#8CC4F5", marque=marque5("#FFFFFF", "#0C2D57", "#2A7BD3"))}),
+    6: (logo6, icone6, {"clair": lambda: logo6("#FFFFFF", "#8CB8EC", "#9FB1C9")}),
 }
