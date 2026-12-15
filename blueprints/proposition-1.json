@@ -36,7 +36,8 @@
     "path": "theme/matrismile"
    },
    "options": {
-    "activate": true
+    "activate": true,
+    "targetFolderName": "matrismile"
    }
   },
   {
@@ -49,7 +50,8 @@
     "path": "plugin/matrismile-demo"
    },
    "options": {
-    "activate": true
+    "activate": true,
+    "targetFolderName": "matrismile-demo"
    }
   },
   {

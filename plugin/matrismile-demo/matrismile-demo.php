@@ -40,6 +40,13 @@ function matrismile_demo_installer( $proposition = null ) {
 	$n = ( $n >= 1 && $n <= 4 ) ? $n : 1;
 	update_option( 'matrismile_proposition', $n );
 
+	// Le contenu contient des icônes SVG (blocs HTML) : sans utilisateur
+	// connecté, le filtre kses les supprimerait à l'enregistrement.
+	if ( ! get_current_user_id() ) {
+		wp_set_current_user( 1 );
+	}
+	kses_remove_filters();
+
 	$fichier = __DIR__ . "/content/accueil-{$n}.html";
 	$contenu = file_exists( $fichier ) ? file_get_contents( $fichier ) : '';
 	$accueil = get_page_by_path( 'accueil' );
