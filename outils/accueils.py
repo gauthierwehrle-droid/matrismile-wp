@@ -70,6 +70,23 @@ def h1_avec_accent():
     return h(insec('Cabinet dentaire Matrismile, <em>au cœur de Saint-Denis de La Réunion</em>'), 1)
 
 
+def equipe_une(pfx, nom_section, titre="Les praticiens du cabinet", surtitre=None, lien="fleche"):
+    """Module équipe : vignettes de portraits à gauche, fiche du praticien à la une à droite (survol ou clic)."""
+    vignettes, fiches = [], []
+    for i, n in enumerate(C.PRATICIENS):
+        vignettes.append(f'<li><button type="button" class="equipe-une__vignette" data-fiche="{i}" aria-label="{escape(n)}"><img src="{C.portrait(C.PORTRAIT_UNIQUE, 200, 200)}" alt=""></button></li>')
+        fiches.append(f'<article class="equipe-une__fiche" data-fiche="{i}"{"" if i == 0 else " hidden"}><img class="equipe-une__photo" src="{C.portrait(C.PORTRAIT_UNIQUE, 720, 860)}" alt="" loading="lazy">'
+                      f'<div class="equipe-une__texte"><p class="equipe-une__role">Chirurgien-dentiste</p><h3>{escape(n)}</h3>'
+                      f'<p>Domaine d\'exercice privilégié : <mark class="a-confirmer">[à confirmer avec le cabinet]</mark></p>'
+                      f'<p class="equipe-une__lien"><a class="lien-fleche" href="/equipe/">Voir la présentation</a></p></div></article>')
+    tete = [p("L'équipe", surtitre)] if surtitre else []
+    action = lien_fleche(*C.EQUIPE_BTN) if lien == "fleche" else boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])
+    return groupe([
+        groupe(tete + [h(titre), p(escape(C.EQUIPE_TXT)), brut(f'<ul class="equipe-une__vignettes" role="list">{"".join(vignettes)}</ul>'), action], "equipe-une__intro"),
+        brut(f'<div class="equipe-une__fiches">{"".join(fiches)}</div>'),
+    ], f"{pfx}-equipe equipe-une dedans", "section", nom_section)
+
+
 # =====================================================================================
 # 1. SOBRE MINÉRAL
 # =====================================================================================
@@ -222,12 +239,7 @@ def proposition_2():
         groupe(tuiles, "p2-tuiles"),
     ], "p2-soins dedans", "section", "5. Nos soins"))
 
-    portraits = "".join(f'<li><span class="p2-portrait"><img src="{C.portrait(C.PORTRAITS[i])}" alt="" loading="lazy"></span><span class="p2-portrait__nom">{escape(n)}</span><span class="p2-portrait__role">Chirurgien-dentiste</span></li>' for i, n in enumerate(C.PRATICIENS))
-    m.append(groupe([
-        groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT))], "p2-equipe__tete"),
-        brut(f'<ul class="p2-portraits">{portraits}</ul>'),
-        groupe([boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p2-equipe__pied"),
-    ], "p2-equipe dedans", "section", "6. L'équipe"))
+    m.append(equipe_une("p2", "6. L'équipe", lien="bouton"))
 
     icos = ["camera", "ecran", "usinage", "pose"]
     pas = [groupe([brut(f'<span class="p2-pas__ico">{icone(icos[i], "ico", 22)}</span>'), groupe([p(f"0{i + 1}", "p2-pas__n"), h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p2-pas__texte")], "p2-pas parcours__etape") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
@@ -302,14 +314,7 @@ def proposition_3():
         groupe(cartes, "p3-cartes"),
     ], "p3-soins dedans", "section", "5. Nos soins"))
 
-    teintes = ["#DCE8F7", "#E8EFF7", "#D3E3F5", "#E4ECF6", "#D9E4F2", "#D7E9F5"]
-    def bande(cache=False):
-        items = "".join(f'<li style="--teinte:{teintes[i]}"><span class="p3-visage"><img src="{C.portrait(C.PORTRAITS[i])}" alt="" loading="lazy"></span><span>{escape(n)}</span></li>' for i, n in enumerate(C.PRATICIENS))
-        return f'<ul class="p3-defile__liste"{" aria-hidden=\"true\"" if cache else ""}>{items}</ul>'
-    m.append(groupe([
-        groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT)), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p3-equipe__tete dedans"),
-        brut(f'<div class="p3-defile">{bande()}{bande(True)}</div>'),
-    ], "p3-equipe", "section", "6. L'équipe"))
+    m.append(equipe_une("p3", "6. L'équipe", lien="bouton"))
 
     photos = ["scan", "ecran", "prothese", "levres"]
     panneaux = []
@@ -553,17 +558,7 @@ def proposition_6():
         f'<li class="p6-carte"><span class="p6-carte__ico">{icone(ic, "ico", 26)}</span><h2 class="p6-carte__titre">{escape(t)}</h2><p>{escape(d)}</p><a class="lien-fleche" href="{u}">{escape(b)}</a></li>'
         for ic, t, d, b, u in cartes) + '</ul>')], "p6-cartes__cadre dedans", "section", "2. Repères"))
 
-    equipe = C.PORTRAITS_B
-    membres = "".join(
-        f'<li class="p6-membre"><span class="p6-membre__photo"><img src="{C.portrait(equipe[i], 560, 700)}" alt="" loading="lazy"><a class="p6-membre__lien" href="/equipe/">Voir la présentation</a></span>'
-        f'<strong>{escape(n)}</strong><span>Chirurgien-dentiste</span></li>' for i, n in enumerate(C.PRATICIENS))
-    membres += f'<li class="p6-membre"><span class="p6-membre__photo"><img src="{C.portrait(C.PORTRAIT_UNIQUE, 560, 700)}" alt="" loading="lazy"><a class="p6-membre__lien" href="/equipe/">Voir la présentation</a></span><strong>Assistantes et secrétariat</strong><span>Reine-Claude et l\'équipe d\'accueil</span></li>'
-    m.append(groupe([
-        groupe([groupe([p("L'équipe", "p6-surtitre"), h("Six praticiens, <em>une même exigence</em>"), p(escape(C.EQUIPE_TXT))], "p6-equipe__intro"),
-                brut(f'<div class="p6-fleches"><button type="button" data-sens="precedent" aria-label="Précédent">{icone("fleche", "ico", 20)}</button><button type="button" data-sens="suivant" aria-label="Suivant">{icone("fleche", "ico", 20)}</button></div>')], "p6-equipe__tete"),
-        brut(f'<div class="defilement__piste"><ul class="p6-membres">{membres}</ul></div>'),
-        groupe([lien_fleche(*C.EQUIPE_BTN)], "p6-equipe__pied"),
-    ], "p6-equipe dedans defilement", "section", "3. L'équipe"))
+    m.append(equipe_une("p6", "3. L'équipe", titre="Six praticiens, <em>une même exigence</em>", surtitre="p6-surtitre"))
 
     tuiles_ph = {"esthetique": "sourire", "prothese-fixe": "prothese", "prothese-amovible": "examen", "implant": "implant", "gencive": "miroir", "canal": "radio"}
     photos = "".join(f'<img src="{ph(C.PH[tuiles_ph[ico]], 1000)}" alt="" loading="lazy">' for _, _, _, ico in C.SOINS)

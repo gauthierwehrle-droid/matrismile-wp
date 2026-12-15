@@ -231,10 +231,10 @@
 		hote.addEventListener('mouseleave', function () { cartes.forEach(function (c) { c.style.translate = ''; }); });
 	});
 
-	/* Proposition 5 : la fiche du praticien à la une change au survol ou au clic d'une vignette */
-	document.querySelectorAll('.p5-equipe').forEach(function (zone) {
-		var vignettes = zone.querySelectorAll('.p5-vignette');
-		var fiches = zone.querySelectorAll('.p5-fiche');
+	/* Propositions 2, 3, 5, 6, 7 : la fiche du praticien à la une change au survol ou au clic d'une vignette */
+	document.querySelectorAll('.p5-equipe, .equipe-une').forEach(function (zone) {
+		var vignettes = zone.querySelectorAll('.p5-vignette, .equipe-une__vignette');
+		var fiches = zone.querySelectorAll('.p5-fiche, .equipe-une__fiche');
 		function montrer(n) {
 			fiches.forEach(function (f) { f.hidden = f.getAttribute('data-fiche') !== n; });
 			vignettes.forEach(function (v) { v.setAttribute('aria-pressed', String(v.getAttribute('data-fiche') === n)); });

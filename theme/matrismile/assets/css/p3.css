@@ -166,3 +166,8 @@
 .p3-visage { overflow: hidden; }
 .p3-visage img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--sortie); }
 .p3-defile__liste li:hover .p3-visage img { scale: 1.05; }
+
+/* Équipe à la une, version Lagon */
+.p3 .equipe-une { --eu-rayon: var(--carte); --eu-fond: #fff; --eu-ombre: 0 30px 60px -34px rgba(15, 27, 45, .35); overflow: visible; padding-block: clamp(3.5rem, 7vw, 6rem); }
+.p3 .equipe-une__texte h3 { font-weight: 700; letter-spacing: -0.02em; }
+.p3 .equipe-une .lien-fleche { color: var(--sarcelle, var(--accent)); font-weight: 700; text-decoration: none; }

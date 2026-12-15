@@ -143,3 +143,25 @@ mark.a-confirmer { background: #fff2a6; color: #1b1b1b; padding: 0 .25em; border
 /* Plan Google Maps : remplit son cadre quelle que soit la proposition */
 .carte { position: relative; }
 .carte iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- Module équipe « à la une » (propositions 2, 3, 6, 7) ---------- */
+.equipe-une { --eu-rayon: 22px; --eu-fond: var(--surface); --eu-bord: transparent; --eu-ombre: 0 30px 60px -34px rgba(0, 0, 0, .35); --eu-cercle: 50%;
+	display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6rem); }
+.equipe-une__intro > p:not([class]) { margin-top: 1rem; color: var(--encre-douce); max-width: 52ch; }
+.equipe-une__vignettes { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 1.5rem !important; }
+.equipe-une__vignette { width: 72px; height: 72px; padding: 0; border-radius: var(--eu-cercle); border: 3px solid var(--eu-fond); overflow: hidden; cursor: pointer; background: var(--surface); box-shadow: 0 10px 22px -14px rgba(0, 0, 0, .6); outline: 2px solid transparent; outline-offset: 2px; transition: transform .35s var(--sortie), outline-color .3s; }
+.equipe-une__vignette img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.45); transition: filter .3s; }
+.equipe-une__vignette:hover { transform: translateY(-4px); }
+.equipe-une__vignette:hover img, .equipe-une__vignette[aria-pressed="true"] img { filter: none; }
+.equipe-une__vignette[aria-pressed="true"] { outline-color: var(--accent); }
+.equipe-une__fiche { background: var(--eu-fond); border: 1px solid var(--eu-bord); border-radius: var(--eu-rayon); overflow: hidden; box-shadow: var(--eu-ombre); }
+.equipe-une__fiche[hidden] { display: none; }
+.equipe-une__fiche:not([hidden]) { animation: eu-entree .55s var(--sortie); }
+@keyframes eu-entree { from { opacity: 0; translate: 0 14px; } }
+.equipe-une__photo { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 25%; display: block; background: var(--surface); }
+.equipe-une__texte { padding: 1.5rem 1.75rem 1.75rem; }
+.equipe-une__role { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem !important; }
+.equipe-une__texte h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+.equipe-une__texte p:not(.equipe-une__role) { color: var(--encre-douce); font-size: .95rem; }
+.equipe-une__lien { margin-top: 1rem; }
+@media (max-width: 860px) { .equipe-une { grid-template-columns: 1fr; } }

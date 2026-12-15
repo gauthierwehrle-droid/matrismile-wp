@@ -211,3 +211,10 @@ html:has(.p6) { overflow-x: clip; }
 .p6 .pied a:hover { color: #fff; }
 
 @media (prefers-reduced-motion: reduce) { .p6-diapo__vue { transition: opacity .01ms; scale: 1; } }
+
+/* Équipe à la une, version Prestige */
+.p6 .equipe-une { --eu-rayon: var(--carte); --eu-fond: #fff; --eu-bord: var(--trait); --eu-ombre: var(--ombre); padding-block: clamp(4.5rem, 9vw, 7rem) clamp(3rem, 6vw, 5rem); }
+.p6 .equipe-une__intro > p:not([class]) { max-width: 50ch; }
+.p6 .equipe-une__texte h3 { font-weight: 400; font-size: 1.9rem; }
+.p6 .equipe-une__role { font-weight: 600; letter-spacing: .16em; }
+.p6 .equipe-une__vignette { border-color: #fff; }
