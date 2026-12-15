@@ -143,3 +143,9 @@ PH = {
     "miroir": "1698749778813-ad5f2814e50f",
     "examen": "1606811971618-4486d14f3f99",
 }
+
+# Portraits génériques d'illustration (Unsplash), en attendant la séance photo de l'équipe.
+PORTRAITS = [
+    "1729162128021-f37dca3ff30d", "1594824476967-48c8b964273f", "1622253692010-333f2da6031d",
+    "1559839734-2b71ea197ec2", "1756699279298-c89cdef354ab", "1678695972687-033fa0bdbac9",
+]

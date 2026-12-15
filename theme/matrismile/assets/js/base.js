@@ -147,6 +147,14 @@
 		}
 	});
 
+	/* Proposition 1 : l'aperçu photo d'un soin suit le curseur horizontalement */
+	document.querySelectorAll('.p1-soin').forEach(function (ligne) {
+		ligne.addEventListener('mousemove', function (ev) {
+			var r = ligne.getBoundingClientRect();
+			ligne.style.setProperty('--x', Math.max(15, Math.min(85, (ev.clientX - r.left) / r.width * 100)) + '%');
+		});
+	});
+
 	/* Onglets construits à partir des blocs (chaque panneau reste un bloc éditable) */
 	document.querySelectorAll('.onglets').forEach(function (zone, z) {
 		var panneaux = zone.querySelectorAll(':scope > .onglets__panneau, :scope > .wp-block-group__inner-container > .onglets__panneau');

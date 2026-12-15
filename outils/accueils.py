@@ -111,13 +111,15 @@ def proposition_1():
         h(escape(C.GLOBAL_H2), 2, "p1-global__titre"),
         groupe([p(escape(C.GLOBAL_TXT), "p1-global__txt"), lien_fleche(*C.GLOBAL_BTN)], "p1-global__corps"),
         liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p1-chiffres"),
+        brut('<div class="p1-bande">' + "".join(f'<figure class="p1-bande__photo"><img src="{ph(C.PH[k], 800)}" alt="{escape(a)}" loading="lazy"></figure>' for k, a in [("cabinet", "Une salle de soins du cabinet"), ("duo", "Un praticien et son assistante au fauteuil"), ("fauteuil_blanc", "Un fauteuil de soins")]) + '</div>'),
     ], "p1-global dedans", "section", "4. Une prise en charge globale"))
 
     # 5. Nos soins (index éditorial)
     lignes = []
-    for nom, desc, url, ico in C.SOINS:
+    apercus = ["levres", "prothese", "miroir", "implant", "examen", "soin"]
+    for k, (nom, desc, url, ico) in enumerate(C.SOINS):
         lignes.append(groupe([
-            brut(icone(ico, "ico p1-soin__ico", 28)),
+            brut(icone(ico, "ico p1-soin__ico", 28) + f'<img class="p1-soin__apercu" src="{ph(C.PH[apercus[k]], 520)}" alt="" loading="lazy">'),
             h(f'<a href="{url}">{escape(nom)}</a>', 3, "p1-soin__nom"),
             p(escape(desc[0].upper() + desc[1:]), "p1-soin__desc"),
             brut(icone("fleche", "ico p1-soin__fleche", 22)),
@@ -127,12 +129,15 @@ def proposition_1():
         groupe(lignes, "p1-soins__liste"),
     ], "p1-soins dedans", "section", "5. Nos soins"))
 
-    # 6. L'équipe
-    monos = "".join(f'<li><span class="p1-mono">{initiales(n)}</span><span class="p1-mono__nom">{escape(n)}</span></li>' for n in C.PRATICIENS)
+    # 6. L'équipe : portraits (génériques en attendant la séance photo)
+    cartes = "".join(
+        f'<li class="p1-portrait"><span class="p1-portrait__photo"><img src="https://images.unsplash.com/photo-{C.PORTRAITS[i]}?w=480&h=600&fit=crop&crop=faces&q=75&auto=format" alt="" loading="lazy"></span>'
+        f'<span class="p1-portrait__nom">{escape(n)}</span><span class="p1-portrait__role">Chirurgien-dentiste</span></li>'
+        for i, n in enumerate(C.PRATICIENS))
     m.append(groupe([
         groupe([
             groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT)), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p1-equipe__texte"),
-            groupe([brut(f'<ul class="p1-monos">{monos}</ul>'), p("Portraits de l'équipe à venir (séance photo au cabinet).", "p1-equipe__note")], "p1-equipe__visages"),
+            groupe([brut(f'<ul class="p1-portraits">{cartes}</ul>'), p("Portraits génériques d'illustration, remplacés par ceux de l'équipe après la séance photo.", "p1-equipe__note")], "p1-equipe__visages"),
         ], "p1-equipe__dedans dedans"),
     ], "p1-equipe", "section", "6. L'équipe"))
 
