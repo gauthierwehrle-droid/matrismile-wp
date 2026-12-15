@@ -615,6 +615,7 @@ PROPOSITIONS = {
     4: {"nom": "Complet et interactif", "page": proposition_4, "bandeau": False, "barre_infos": True},
     5: {"nom": "Clarté", "page": proposition_5, "bandeau": False, "barre_infos": False},
     6: {"nom": "Prestige", "page": proposition_6, "bandeau": False, "barre_infos": True},
+    7: {"nom": "Nuit, variante bleu glacier", "page": proposition_2, "bandeau": True, "barre_infos": False, "base": 2},
 }
 
 
@@ -640,10 +641,12 @@ def ecrire(n):
     # Aperçu local
     a = "../../home/claude/matrismile-wp/theme/matrismile/assets"
     a = str(THEME / "assets")
+    b = cfg.get("base", n)
     apercu = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
               f'<title>Proposition {n}</title><link rel="stylesheet" href="file://{a}/css/polices.css">'
-              f'<link rel="stylesheet" href="file://{a}/css/base.css"><link rel="stylesheet" href="file://{a}/css/p{n}.css"></head>'
-              f'<body class="mx p{n}"><div class="wp-site-blocks"><header class="wp-block-template-part">{tete}</header>'
+              f'<link rel="stylesheet" href="file://{a}/css/base.css"><link rel="stylesheet" href="file://{a}/css/p{b}.css">'
+              + (f'<link rel="stylesheet" href="file://{a}/css/p{n}.css">' if b != n else '') + '</head>'
+              f'<body class="mx p{b} p{n}"><div class="wp-site-blocks"><header class="wp-block-template-part">{tete}</header>'
               f'<main class="wp-block-post-content">{corps}</main><footer class="wp-block-template-part">{bas}</footer></div>'
               f'<script src="file://{a}/js/base.js"></script></body></html>')
     Path("/tmp/prev").mkdir(exist_ok=True)

@@ -1,0 +1,62 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "meta": {
+  "title": "Matrismile, proposition 7 : Nuit, variante bleu glacier",
+  "author": "Reuniweb Marketing",
+  "description": "Proposition de page d'accueil pour le cabinet dentaire Matrismile (Saint-Denis, La Réunion)."
+ },
+ "landingPage": "/",
+ "preferredVersions": {
+  "php": "8.3",
+  "wp": "latest"
+ },
+ "features": {
+  "networking": true
+ },
+ "login": true,
+ "steps": [
+  {
+   "step": "setSiteLanguage",
+   "language": "fr_FR"
+  },
+  {
+   "step": "setSiteOptions",
+   "options": {
+    "matrismile_proposition": "7",
+    "timezone_string": "Indian/Reunion"
+   }
+  },
+  {
+   "step": "installTheme",
+   "themeData": {
+    "resource": "git:directory",
+    "url": "https://github.com/gauthierwehrle-droid/matrismile-wp",
+    "ref": "main",
+    "refType": "branch",
+    "path": "theme/matrismile"
+   },
+   "options": {
+    "activate": true,
+    "targetFolderName": "matrismile"
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "git:directory",
+    "url": "https://github.com/gauthierwehrle-droid/matrismile-wp",
+    "ref": "main",
+    "refType": "branch",
+    "path": "plugin/matrismile-demo"
+   },
+   "options": {
+    "activate": true,
+    "targetFolderName": "matrismile-demo"
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require_once '/wordpress/wp-load.php'; matrismile_demo_installer(7); update_user_meta(1, 'show_admin_bar_front', 'false');"
+  }
+ ]
+}

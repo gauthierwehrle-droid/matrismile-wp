@@ -1,0 +1,7 @@
+/* Proposition 7 : variante de la proposition 2 (Nuit), accents bleu glacier à la place de l'or. */
+.p7 {
+	--accent: #7CC4F0; --accent-2: #A9DAF7; --accent-encre: #0D1418;
+}
+.p7 mark.a-confirmer { background: rgba(124, 196, 240, .22); color: var(--encre); }
+.p7 .menu__sous a:hover { background: rgba(124, 196, 240, .12); color: var(--accent-2); }
+.p7 .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .p7 .btn--primaire { box-shadow: 0 12px 30px -14px rgba(124, 196, 240, .55); }

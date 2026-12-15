@@ -82,10 +82,10 @@ def logo2(encre="#E9E4DA", laiton="#C6A15B", sous_titre=True):
     return _svg(f"0 0 {largeur + 2:.0f} 64", corps, "Matrismile, cabinet dentaire")
 
 
-def icone2(fond="#0D1418"):
+def icone2(fond="#0D1418", laiton="#C6A15B"):
     m, _ = texte("M", "cormorant-garamond-latin-600-normal.woff2", 40, 32, 40, ancre="middle")
-    return _svg("0 0 64 64", f'<rect width="64" height="64" fill="{fond}"/><circle cx="32" cy="32" r="27" fill="none" stroke="#C6A15B" stroke-width="1.6"/>'
-                f'<path d="{m}" fill="#E9E4DA"/><path d="M22 46 Q32 52 42 46" fill="none" stroke="#C6A15B" stroke-width="1.8" stroke-linecap="round"/>', "Matrismile")
+    return _svg("0 0 64 64", f'<rect width="64" height="64" fill="{fond}"/><circle cx="32" cy="32" r="27" fill="none" stroke="{laiton}" stroke-width="1.6"/>'
+                f'<path d="{m}" fill="#E9E4DA"/><path d="M22 46 Q32 52 42 46" fill="none" stroke="{laiton}" stroke-width="1.8" stroke-linecap="round"/>', "Matrismile")
 
 
 # ---------------------------------------------------------------- 3. Lagon
@@ -177,5 +177,6 @@ LOGOS = {
     3: (logo3, icone3, {"clair": lambda: logo3("#F5F9FD", sarcelle="#2A6FD6")}),
     4: (logo4, icone4, {"clair": lambda: logo4("#F4F8FB", "#BFE3F2", marque=marque4("#0B7FB8", "#E4F2F9"))}),
     5: (logo5, icone5, {"clair": lambda: logo5("#FFFFFF", "#8CC4F5", marque=marque5("#FFFFFF", "#0C2D57", "#2A7BD3"))}),
+    7: (lambda: logo2(laiton="#7CC4F0"), lambda: icone2(laiton="#7CC4F0"), {"clair": lambda: logo2(laiton="#7CC4F0")}),
     6: (logo6, icone6, {"clair": lambda: logo6("#FFFFFF", "#8CB8EC", "#9FB1C9")}),
 }
