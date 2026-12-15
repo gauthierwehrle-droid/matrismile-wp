@@ -119,7 +119,7 @@ def proposition_1():
     apercus = ["levres", "prothese", "miroir", "implant", "examen", "soin"]
     for k, (nom, desc, url, ico) in enumerate(C.SOINS):
         lignes.append(groupe([
-            brut(icone(ico, "ico p1-soin__ico", 28) + f'<img class="p1-soin__apercu" src="{ph(C.PH[apercus[k]], 520)}" alt="" loading="lazy">'),
+            brut(icone(ico, "ico p1-soin__ico", 28) + f'<img class="p1-soin__apercu" src="{ph(C.PH[apercus[k]], 520)}" alt="">'),
             h(f'<a href="{url}">{escape(nom)}</a>', 3, "p1-soin__nom"),
             p(escape(desc[0].upper() + desc[1:]), "p1-soin__desc"),
             brut(icone("fleche", "ico p1-soin__fleche", 22)),
@@ -257,9 +257,6 @@ def proposition_2():
 def proposition_3():
     ph = C.photo
     m = []
-    badge = ('<div class="p3-badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="p3-cercle" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>'
-             '<text><textPath href="#p3-cercle" textLength="482">Nouveaux patients accueillis · Saint-Denis · La Réunion ·</textPath></text></svg>'
-             f'<span class="p3-badge__dent">{icone("pose", "ico", 34)}</span></div>')
     m.append(groupe([
         image(ph(C.PH["soin"], 2000), "Un chirurgien-dentiste au fauteuil, en plein soin", "p3-ouverture__fond"),
         groupe([
@@ -268,7 +265,6 @@ def proposition_3():
             p(escape(C.HERO_TXT), "chapo"),
             boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
         ], "p3-ouverture__texte"),
-        brut(badge),
     ], "p3-ouverture", "section", "1. Ouverture"))
 
     icos = ["tel", "mail", "horloge"]

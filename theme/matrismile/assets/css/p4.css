@@ -60,10 +60,10 @@ html:has(.p4) { overflow-x: clip; }
 .p4-ouverture::before {
 	content: ""; position: absolute; z-index: -1; top: 0; bottom: 1.5rem; left: calc(50% - 50vw); right: calc(50% - 50vw);
 	background:
-		radial-gradient(closest-side, rgba(11, 127, 184, .40), transparent),
-		radial-gradient(closest-side, rgba(110, 160, 255, .42), transparent),
-		radial-gradient(closest-side, rgba(120, 214, 240, .60), transparent),
-		radial-gradient(closest-side, rgba(255, 255, 255, .9), transparent),
+		radial-gradient(closest-side, rgba(186, 230, 253, .95), transparent),
+		radial-gradient(closest-side, rgba(199, 210, 254, .85), transparent),
+		radial-gradient(closest-side, rgba(165, 243, 252, .70), transparent),
+		radial-gradient(closest-side, rgba(255, 255, 255, .95), transparent),
 		var(--fond);
 	background-repeat: no-repeat;
 	background-size: 70% 90%, 60% 80%, 75% 85%, 50% 60%, 100% 100%;
