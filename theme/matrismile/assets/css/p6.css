@@ -3,7 +3,7 @@
 	--fond: #FFFFFF; --surface: #FFFFFF; --porcelaine: #F5F8FC; --encre: #0A1F3C; --encre-douce: #55657C; --trait: #E2E8F0;
 	--accent: #2F6DB5; --accent-2: #24578F; --accent-encre: #FFFFFF; --ciel: #DCE9F7; --nuit: #0A1F3C;
 	--police-titre: 'Fraunces', Georgia, serif; --police-texte: 'Plus Jakarta Sans', system-ui, sans-serif;
-	--rayon: 999px; --carte: 20px; --entete-h: 84px;
+	--rayon: 999px; --carte: 20px; --entete-h: 84px; --largeur: 1400px;
 	--ombre: 0 30px 60px -36px rgba(10, 31, 60, .4);
 }
 html:has(.p6) { overflow-x: clip; }
@@ -42,12 +42,12 @@ html:has(.p6) { overflow-x: clip; }
 /* 1. Ouverture : diaporama plein écran, voile blanc à gauche */
 .p6-ouverture { min-height: clamp(560px, 82vh, 820px); display: grid; align-items: center; isolation: isolate; padding-block: clamp(3rem, 6vw, 5rem) clamp(7rem, 12vw, 9rem); }
 .p6-diapo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--ciel); }
-.p6-diapo__vue { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; opacity: 0; scale: 1.08; transition: opacity 1.6s ease, scale 8s linear; }
+.p6-diapo__vue { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; opacity: 0; scale: 1.08; transition: opacity 1.6s ease, scale 8s linear; }
 .p6-diapo__vue.est-active { opacity: 1; scale: 1; }
 .p6-diapo__voile { position: absolute; inset: 0; background:
-	linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .97) 34%, rgba(255, 255, 255, .78) 50%, rgba(255, 255, 255, 0) 72%),
+	linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .9) 22%, rgba(255, 255, 255, .55) 40%, rgba(255, 255, 255, 0) 58%),
 	linear-gradient(0deg, #fff 0%, rgba(255, 255, 255, 0) 30%),
-	radial-gradient(60% 80% at 20% 30%, rgba(220, 233, 247, .7), transparent 70%); }
+	radial-gradient(45% 70% at 12% 40%, rgba(255, 255, 255, .55), transparent 70%); }
 .p6-diapo__nav { position: absolute; right: max(var(--marge), calc(50% - var(--largeur) / 2)); bottom: clamp(7.5rem, 13vw, 10rem); display: flex; gap: .5rem; z-index: 2; }
 .p6-diapo__nav button { position: relative; display: grid; gap: .15rem; text-align: left; min-width: 150px; padding: .85rem 1rem 1rem; border: 1px solid rgba(255, 255, 255, .7); border-radius: 14px; background: rgba(255, 255, 255, .55); backdrop-filter: blur(12px); color: var(--encre); font: 500 .85rem var(--police-texte); cursor: pointer; overflow: hidden; transition: background-color .3s; }
 .p6-diapo__nav button span { font-size: .72rem; letter-spacing: .14em; color: var(--accent); font-weight: 700; }
@@ -58,8 +58,9 @@ html:has(.p6) { overflow-x: clip; }
 .p6-diapo__nav button[aria-current="true"] i::after { scale: 1 1; }
 .en-pause .p6-diapo__nav button.est-actif i::after { animation: none; scale: 1 1; }
 @keyframes p6-jauge { from { scale: 0 1; } to { scale: 1 1; } }
-.p6-ouverture__texte { max-width: min(100% - 2 * var(--marge), var(--largeur)); }
-.p6-ouverture__texte > * { max-width: 640px; }
+
+.p6-ouverture__texte > * { max-width: 600px; }
+.p6-ouverture h1, .p6-ouverture .chapo { text-shadow: 0 0 30px rgba(255, 255, 255, .8); }
 .p6-ouverture h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; }
 .p6-ouverture h1 em { display: block; }
 .p6-ouverture .chapo { margin-top: 1.5rem; font-size: 1.08rem; color: var(--encre-douce); max-width: 54ch; }
