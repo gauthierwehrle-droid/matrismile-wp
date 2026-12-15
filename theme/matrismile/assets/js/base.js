@@ -199,7 +199,7 @@
 	});
 
 	/* Défilement horizontal piloté par boutons */
-	document.querySelectorAll('[data-defilement]').forEach(function (zone) {
+	document.querySelectorAll('[data-defilement], .defilement').forEach(function (zone) {
 		var piste = zone.querySelector('.defilement__piste');
 		zone.querySelectorAll('[data-sens]').forEach(function (b) {
 			b.addEventListener('click', function () {
@@ -214,4 +214,90 @@
 		var aujourdhui = new Date().getDay();
 		jours.forEach(function (j) { if (parseInt(j.getAttribute('data-jour'), 10) === aujourdhui) { j.classList.add('est-aujourdhui'); } });
 	}
+
+	/* Proposition 5 : cartes flottantes du héros qui suivent légèrement la souris */
+	document.querySelectorAll('[data-parallaxe]').forEach(function (zone) {
+		if (calme || !window.matchMedia('(hover: hover)').matches) { return; }
+		var cartes = zone.querySelectorAll('[data-profondeur]');
+		var hote = zone.closest('section') || zone;
+		hote.addEventListener('mousemove', function (ev) {
+			var r = hote.getBoundingClientRect();
+			var x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+			cartes.forEach(function (c) {
+				var k = parseFloat(c.getAttribute('data-profondeur')) || 10;
+				c.style.translate = (x * k).toFixed(1) + 'px ' + (y * k).toFixed(1) + 'px';
+			});
+		});
+		hote.addEventListener('mouseleave', function () { cartes.forEach(function (c) { c.style.translate = ''; }); });
+	});
+
+	/* Proposition 5 : la fiche du praticien à la une change au survol ou au clic d'une vignette */
+	document.querySelectorAll('.p5-equipe').forEach(function (zone) {
+		var vignettes = zone.querySelectorAll('.p5-vignette');
+		var fiches = zone.querySelectorAll('.p5-fiche');
+		function montrer(n) {
+			fiches.forEach(function (f) { f.hidden = f.getAttribute('data-fiche') !== n; });
+			vignettes.forEach(function (v) { v.setAttribute('aria-pressed', String(v.getAttribute('data-fiche') === n)); });
+		}
+		vignettes.forEach(function (v) {
+			var n = v.getAttribute('data-fiche');
+			v.addEventListener('click', function () { montrer(n); });
+			v.addEventListener('mouseenter', function () { montrer(n); });
+			v.addEventListener('focus', function () { montrer(n); });
+		});
+		montrer('0');
+	});
+
+	/* Proposition 5 : volets des équipements, ouverts au survol, au clic ou au clavier */
+	document.querySelectorAll('[data-volets]').forEach(function (zone) {
+		var volets = zone.querySelectorAll('.p5-volet');
+		function ouvrir(v) { volets.forEach(function (x) { x.classList.toggle('est-ouvert', x === v); }); }
+		volets.forEach(function (v) {
+			v.addEventListener('mouseenter', function () { ouvrir(v); });
+			v.addEventListener('click', function () { ouvrir(v); });
+			v.addEventListener('focus', function () { ouvrir(v); });
+		});
+	});
+
+	/* Proposition 6 : diaporama du héros (fondu lent, barres de progression, pause hors écran) */
+	document.querySelectorAll('[data-diapo]').forEach(function (zone) {
+		var vues = zone.querySelectorAll('.p6-diapo__vue');
+		var boutons = zone.querySelectorAll('.p6-diapo__nav button');
+		var n = 0, minuteur = null, visible = true;
+		function montrer(i) {
+			n = i;
+			vues.forEach(function (v, k) { v.classList.toggle('est-active', k === i); });
+			boutons.forEach(function (b, k) {
+				b.setAttribute('aria-current', String(k === i));
+				b.classList.remove('est-actif'); void b.offsetWidth; b.classList.toggle('est-actif', k === i);
+			});
+		}
+		function relancer() {
+			clearTimeout(minuteur);
+			zone.classList.toggle('en-pause', calme || !visible);
+			if (calme || !visible) { return; }
+			minuteur = setTimeout(function () { montrer((n + 1) % vues.length); relancer(); }, 6500);
+		}
+		boutons.forEach(function (b, k) { b.addEventListener('click', function () { montrer(k); relancer(); }); });
+		montrer(0);
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (e) { visible = e[0].isIntersecting; relancer(); }, { threshold: 0.2 }).observe(zone);
+		} else { relancer(); }
+	});
+
+	/* Proposition 6 : la grande photo des soins suit la carte survolée */
+	document.querySelectorAll('[data-soins-photos]').forEach(function (zone) {
+		var photos = zone.querySelectorAll('.p6-soins__photo img');
+		var cartes = zone.querySelectorAll('[data-photo]');
+		function montrer(i) {
+			photos.forEach(function (p, k) { p.classList.toggle('est-active', k === i); });
+			cartes.forEach(function (c, k) { c.classList.toggle('est-active', k === i); });
+		}
+		cartes.forEach(function (c) {
+			var i = parseInt(c.getAttribute('data-photo'), 10);
+			c.addEventListener('mouseenter', function () { montrer(i); });
+			c.addEventListener('focusin', function () { montrer(i); });
+		});
+		montrer(0);
+	});
 })();

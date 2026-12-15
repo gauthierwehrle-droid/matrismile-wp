@@ -522,7 +522,89 @@ def proposition_5():
 
 
 def proposition_6():
-    return ''
+    ph = C.photo
+    m = []
+    vues = [("echange", "Le cabinet", "Un praticien échange avec une patiente dans une salle de soins lumineuse"),
+            ("cabinet", "Les salles de soins", "Une salle de soins claire et équipée"),
+            ("sourire", "Votre sourire", "Une patiente souriante")]
+    diapo = "".join(f'<img class="p6-diapo__vue" src="{ph(C.PH[k], 2000)}" alt="{escape(a)}"{"" if i == 0 else " loading=\"lazy\""}>' for i, (k, _, a) in enumerate(vues))
+    nav = "".join(f'<button type="button"><span>0{i + 1}</span>{escape(t)}<i aria-hidden="true"></i></button>' for i, (_, t, _) in enumerate(vues))
+    m.append(groupe([
+        brut(f'<div class="p6-diapo" data-diapo>{diapo}<div class="p6-diapo__voile" aria-hidden="true"></div>'
+             f'<div class="p6-diapo__nav" aria-label="Choisir la photo">{nav}</div></div>'),
+        groupe([
+            p("Cabinet de chirurgiens-dentistes · Saint-Denis, La Réunion", "p6-surtitre"),
+            h(insec('Cabinet dentaire Matrismile, <em>au cœur de Saint-Denis de La Réunion</em>'), 1),
+            p(escape(C.HERO_TXT), "chapo"),
+            boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), ("Découvrir nos soins", "/soins/", "is-style-outline")]),
+            brut(f'<a class="p6-appel" href="{C.TEL_URL}"><span class="p6-appel__ico">{icone("tel", "ico", 20)}</span><span><small>Le secrétariat vous répond</small><strong>{C.TEL}</strong></span></a>'),
+        ], "p6-ouverture__texte dedans"),
+    ], "p6-ouverture", "section", "1. Ouverture"))
+
+    cartes = [
+        ("pose", "Nouveaux patients", "Le cabinet accueille de nouveaux patients : un premier bilan complet et des explications claires.", C.NP_BTN[0], C.NP_BTN[1]),
+        ("esthetique", "Six domaines de soins", "Esthétique, prothèses, implants, gencives et traitements de canal, au même endroit.", "Voir les soins", "/soins/"),
+        ("horloge", "Du lundi au vendredi", "Le cabinet vous reçoit de 8 h à 17 h 30, rue Félix Guyon, en centre-ville.", "Infos pratiques", "/contact/"),
+    ]
+    m.append(groupe([brut('<ul class="p6-cartes">' + "".join(
+        f'<li class="p6-carte"><span class="p6-carte__ico">{icone(ic, "ico", 26)}</span><h2 class="p6-carte__titre">{escape(t)}</h2><p>{escape(d)}</p><a class="lien-fleche" href="{u}">{escape(b)}</a></li>'
+        for ic, t, d, b, u in cartes) + '</ul>')], "p6-cartes__cadre dedans", "section", "2. Repères"))
+
+    equipe = C.PORTRAITS_B
+    membres = "".join(
+        f'<li class="p6-membre"><span class="p6-membre__photo"><img src="{C.portrait(equipe[i], 560, 700)}" alt="" loading="lazy"><a class="p6-membre__lien" href="/equipe/">Voir la présentation</a></span>'
+        f'<strong>{escape(n)}</strong><span>Chirurgien-dentiste</span></li>' for i, n in enumerate(C.PRATICIENS))
+    membres += f'<li class="p6-membre"><span class="p6-membre__photo"><img src="{ph(C.PH["duo"], 560, 700)}" alt="" loading="lazy"><a class="p6-membre__lien" href="/equipe/">Voir la présentation</a></span><strong>Assistantes et secrétariat</strong><span>Reine-Claude et l\'équipe d\'accueil</span></li>'
+    m.append(groupe([
+        groupe([groupe([p("L'équipe", "p6-surtitre"), h("Six praticiens, <em>une même exigence</em>"), p(escape(C.EQUIPE_TXT))], "p6-equipe__intro"),
+                brut(f'<div class="p6-fleches"><button type="button" data-sens="precedent" aria-label="Précédent">{icone("fleche", "ico", 20)}</button><button type="button" data-sens="suivant" aria-label="Suivant">{icone("fleche", "ico", 20)}</button></div>')], "p6-equipe__tete"),
+        brut(f'<div class="defilement__piste"><ul class="p6-membres">{membres}</ul></div>'),
+        groupe([p(C.NOTE_PORTRAITS, "p6-note"), lien_fleche(*C.EQUIPE_BTN)], "p6-equipe__pied"),
+    ], "p6-equipe dedans defilement", "section", "3. L'équipe"))
+
+    tuiles_ph = {"esthetique": "sourire", "prothese-fixe": "prothese", "prothese-amovible": "examen", "implant": "implant", "gencive": "miroir", "canal": "radio"}
+    photos = "".join(f'<img src="{ph(C.PH[tuiles_ph[ico]], 1000)}" alt="" loading="lazy">' for _, _, _, ico in C.SOINS)
+    soins = "".join(
+        f'<li><a class="p6-soin" href="{url}" data-photo="{i}"><span class="p6-soin__ico">{icone(ico, "ico", 24)}</span>'
+        f'<strong>{escape(nom)}</strong><span>{escape(desc[0].upper() + desc[1:])}</span></a></li>' for i, (nom, desc, url, ico) in enumerate(C.SOINS))
+    m.append(groupe([
+        groupe([p("Nos soins", "p6-surtitre"), h(insec(escape(C.SOINS_H2))), lien_fleche(*C.SOINS_BTN)], "p6-soins__tete"),
+        brut(f'<div class="p6-soins__corps" data-soins-photos><div class="p6-soins__photo">{photos}</div><ul class="p6-soins__liste">{soins}</ul></div>'),
+    ], "p6-soins dedans", "section", "4. Nos soins"))
+
+    m.append(groupe([groupe([
+        groupe([p("Le cabinet", "p6-surtitre"), h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), lien_fleche(*C.GLOBAL_BTN)], "p6-global__texte"),
+        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p6-chiffres"),
+    ], "p6-global__dedans dedans")], "p6-global", "section", "5. Une prise en charge globale"))
+
+    imgs = ["scan", "ecran", "prothese", "levres"]
+    pas = [groupe([p(f"0{i + 1}", "p6-pas__n"), groupe([h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p6-pas__texte")], "p6-pas parcours__etape") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
+    m.append(groupe([
+        groupe([p("Équipements", "p6-surtitre"), h(escape(C.EQUIP_H2)), groupe(pas, "p6-frise"), lien_fleche(*C.EQUIP_BTN)], "p6-equip__texte"),
+        brut('<div class="p6-equip__photo">' + "".join(f'<img src="{ph(C.PH[k], 900)}" alt="" data-vignette="{i + 1}" loading="lazy">' for i, k in enumerate(imgs)) + '</div>'),
+    ], "p6-equip parcours dedans", "section", "6. Équipements"))
+
+    etapes = "".join(f'<li><span>{i + 1}</span><p>{escape(t)}</p></li>' for i, t in enumerate(C.RDV_ETAPES))
+    m.append(groupe([groupe([
+        groupe([p("Nouveaux patients", "p6-surtitre"), h(insec(escape(C.NP_H2))), p(escape(C.NP_TXT)),
+                boutons([(C.NP_BTN[0], C.NP_BTN[1], None), ("Écrire au secrétariat", C.MAIL_RDV_URL, "is-style-outline")])], "p6-rdv__texte"),
+        groupe([h(C.RDV_H2, 3), brut(f'<ol class="p6-etapes">{etapes}</ol>'),
+                brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>')], "p6-rdv__etapes"),
+    ], "p6-rdv__carte")], "p6-rdv dedans", "section", "7. Nouveaux patients et rendez-vous"))
+
+    jours = [("Lundi", 1), ("Mardi", 2), ("Mercredi", 3), ("Jeudi", 4), ("Vendredi", 5), ("Samedi", 6), ("Dimanche", 0)]
+    tableau = "".join(f'<tr data-jour="{n}"><th scope="row">{j}</th><td>{"8 h – 17 h 30" if n in range(1, 6) else "Fermé"}</td></tr>' for j, n in jours)
+    m.append(groupe([
+        carte_html("p6-plan carte"),
+        groupe([p("Accès", "p6-surtitre"), h(insec(escape(C.INFOS_H2))), infos_liste(),
+                brut(f'<table class="p6-horaires"><caption>Horaires d\'ouverture <mark class="a-confirmer">[à confirmer]</mark></caption><tbody>{tableau}</tbody></table>'),
+                boutons([("Itinéraire", C.ITINERAIRE, None), ("Appeler", C.TEL_URL, "is-style-outline")])], "p6-infos__texte"),
+    ], "p6-infos dedans", "section", "8. Infos pratiques et accès"))
+
+    m.append(groupe([groupe([p("Questions", "p6-surtitre"), h(C.FAQ_H2)], "p6-faq__tete"), groupe(faq_blocs(), "faq__liste")], "p6-faq faq dedans", "section", "9. Questions fréquentes"))
+
+    m.append(groupe([groupe([h(escape(C.FIN_H2)), p(escape(C.FIN_TXT)), btn_rdv_final()], "p6-fin__dedans dedans")], "p6-fin", "section", "10. Prendre rendez-vous"))
+    return "\n\n".join(m)
 
 
 PROPOSITIONS = {
