@@ -155,13 +155,22 @@ html:has(.p4) { overflow-x: clip; }
 /* 7. Équipements : frise verticale qui se remplit au défilement */
 .p4-equip { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 7vw, 6rem); }
 .p4-equip__tete { position: sticky; top: calc(var(--entete-h) + 2rem); align-self: start; display: grid; gap: 1.5rem; justify-items: start; }
-.p4-equip__photo { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; width: 100%; }
+.p4-equip__photo { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; width: 100%; background: var(--sable-clair); }
+.p4-equip__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity .7s var(--sortie), scale 1.2s var(--sortie); }
+.p4-equip[data-actif="1"] [data-vignette="1"], .p4-equip[data-actif="2"] [data-vignette="2"], .p4-equip[data-actif="3"] [data-vignette="3"], .p4-equip[data-actif="4"] [data-vignette="4"], .p4-equip:not([data-actif]) [data-vignette="1"] { opacity: 1; scale: 1; }
+.p4-equip__compteur { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: 6px; }
+.p4-equip__compteur i { width: 26px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .55); overflow: hidden; }
+.p4-equip__compteur i.est-actif::after { content: ""; display: block; height: 100%; background: #fff; animation: p4-jauge var(--duree, 5s) linear forwards; }
+.p4-equip.en-pause .p4-equip__compteur i.est-actif::after { animation: none; width: 100%; }
+@keyframes p4-jauge { from { width: 0; } to { width: 100%; } }
 .p4-frise { position: relative; display: grid; gap: 1rem; padding-left: 3.75rem; }
 .p4-frise::before { content: ""; position: absolute; left: 1.4rem; top: 1rem; bottom: 1rem; width: 2px; background: var(--trait); }
-.p4-pas { position: relative; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--carte); padding: 1.5rem 1.75rem; transition: border-color .4s, box-shadow .4s, translate .5s var(--sortie); }
+.p4-pas { position: relative; cursor: pointer; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--carte); padding: 1.5rem 1.75rem; transition: border-color .4s, box-shadow .4s, translate .5s var(--sortie); }
 .p4-pas__ico { position: absolute; left: -3.75rem; top: 1.25rem; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--fond); border: 2px solid var(--trait); color: var(--encre-douce); transition: background-color .4s, color .4s, border-color .4s; }
 .p4-pas h3 { font-size: 1.3rem; }
 .p4-pas p { margin-top: .5rem; color: var(--encre-douce); }
+.p4-pas:hover:not(.est-active) { border-color: var(--sable); }
+.p4-pas:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .p4-pas.est-active { border-color: var(--accent); box-shadow: 0 24px 50px -34px rgba(11, 127, 184, .55); translate: 6px 0; }
 .p4-pas.est-active .p4-pas__ico { background: var(--accent); border-color: var(--accent); color: #fff; }
 @media (max-width: 860px) { .p4-equip { grid-template-columns: 1fr; } .p4-equip__tete { position: static; } }

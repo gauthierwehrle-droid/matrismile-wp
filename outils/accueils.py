@@ -395,7 +395,7 @@ def proposition_4():
     icos = ["camera", "ecran", "usinage", "pose"]
     pas = [groupe([brut(f'<span class="p4-pas__ico">{icone(icos[i], "ico", 24)}</span>'), groupe([h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p4-pas__texte")], "p4-pas parcours__etape") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
     m.append(groupe([
-        groupe([h(escape(C.EQUIP_H2)), image(ph(C.PH["scan"], 900), "Empreinte optique affichée sur une tablette", "p4-equip__photo"), lien_fleche(*C.EQUIP_BTN)], "p4-equip__tete"),
+        groupe([h(escape(C.EQUIP_H2)), brut('<div class="p4-equip__photo">' + "".join(f'<img src="{ph(C.PH[k], 900)}" alt="{escape(a)}" data-vignette="{i + 1}" loading="lazy">' for i, (k, a) in enumerate([("scan", "Empreinte optique affichée sur une tablette"), ("ecran", "Un praticien présente une modélisation à l'écran"), ("prothese", "Une pièce prothétique réalisée sur mesure"), ("levres", "Un sourire après la pose")])) + '<span class="p4-equip__compteur" aria-hidden="true"></span></div>'), lien_fleche(*C.EQUIP_BTN)], "p4-equip__tete"),
         groupe(pas, "p4-frise"),
     ], "p4-equip parcours dedans", "section", "7. Équipements, de l'empreinte à la pose"))
 

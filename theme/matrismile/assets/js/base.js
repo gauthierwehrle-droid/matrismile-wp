@@ -95,22 +95,57 @@
 		compteurs.forEach(function (c) { ioc.observe(c); });
 	}
 
-	/* Parcours : l'étape au centre de l'écran devient active */
-	var etapes = document.querySelectorAll('.parcours__etape');
-	if (etapes.length && 'IntersectionObserver' in window) {
-		var conteneur = etapes[0].closest('.parcours');
-		etapes.forEach(function (e, i) { e.setAttribute('data-etape', String(i + 1)); });
-		if (conteneur) { conteneur.setAttribute('data-actif', '1'); etapes[0].classList.add('est-active'); }
-		var ioe = new IntersectionObserver(function (entrees) {
-			entrees.forEach(function (en) {
-				if (en.isIntersecting) {
-					etapes.forEach(function (e) { e.classList.toggle('est-active', e === en.target); });
-					if (conteneur) { conteneur.setAttribute('data-actif', en.target.getAttribute('data-etape')); }
-				}
+	/* Parcours : l'étape au centre de l'écran devient active ; dans un parcours
+	   « interactif » (proposition 4), on active aussi au survol, au clic, au clavier,
+	   et les étapes défilent seules tant que la section est visible. */
+	document.querySelectorAll('.parcours').forEach(function (conteneur) {
+		var etapes = conteneur.querySelectorAll('.parcours__etape');
+		if (!etapes.length) { return; }
+		var interactif = conteneur.classList.contains('p4-equip');
+		var jauges = conteneur.querySelector('.p4-equip__compteur');
+		var actif = 1, minuteur = null, survol = false, visible = false;
+		if (jauges) { etapes.forEach(function () { jauges.appendChild(document.createElement('i')); }); }
+		function activer(n) {
+			actif = n;
+			etapes.forEach(function (e, i) { e.classList.toggle('est-active', i === n - 1); });
+			conteneur.setAttribute('data-actif', String(n));
+			if (jauges) {
+				jauges.querySelectorAll('i').forEach(function (j, i) {
+					j.classList.remove('est-actif'); void j.offsetWidth; j.classList.toggle('est-actif', i === n - 1);
+				});
+			}
+		}
+		function relancer() {
+			clearTimeout(minuteur);
+			if (!interactif || calme || survol || !visible) { conteneur.classList.add('en-pause'); return; }
+			conteneur.classList.remove('en-pause');
+			minuteur = setTimeout(function () { activer(actif % etapes.length + 1); relancer(); }, 5000);
+		}
+		etapes.forEach(function (e, i) {
+			e.setAttribute('data-etape', String(i + 1));
+			if (!interactif) { return; }
+			e.setAttribute('tabindex', '0');
+			e.setAttribute('role', 'button');
+			e.addEventListener('mouseenter', function () { survol = true; activer(i + 1); relancer(); });
+			e.addEventListener('mouseleave', function () { survol = false; relancer(); });
+			e.addEventListener('click', function () { activer(i + 1); relancer(); });
+			e.addEventListener('focus', function () { activer(i + 1); relancer(); });
+			e.addEventListener('keydown', function (ev) {
+				if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); etapes[(i + 1) % etapes.length].focus(); }
+				if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); etapes[(i - 1 + etapes.length) % etapes.length].focus(); }
 			});
-		}, { rootMargin: '-45% 0px -45% 0px' });
-		etapes.forEach(function (e) { ioe.observe(e); });
-	}
+		});
+		activer(1);
+		if (!('IntersectionObserver' in window)) { return; }
+		if (interactif) {
+			new IntersectionObserver(function (entrees) { visible = entrees[0].isIntersecting; relancer(); }, { threshold: 0.35 }).observe(conteneur);
+		} else {
+			var ioe = new IntersectionObserver(function (entrees) {
+				entrees.forEach(function (en) { if (en.isIntersecting) { activer(Number(en.target.getAttribute('data-etape'))); } });
+			}, { rootMargin: '-45% 0px -45% 0px' });
+			etapes.forEach(function (e) { ioe.observe(e); });
+		}
+	});
 
 	/* Onglets construits à partir des blocs (chaque panneau reste un bloc éditable) */
 	document.querySelectorAll('.onglets').forEach(function (zone, z) {
