@@ -430,12 +430,14 @@ def ecrire(n):
         (dossier / f"logo-{n}.svg").write_text(logo(), encoding="utf-8")
         (dossier / f"logo-{n}-clair.svg").write_text(var["clair"](), encoding="utf-8")
         (dossier / f"icone-{n}.svg").write_text(ico(), encoding="utf-8")
-    tete = entete(logo(), cfg["bandeau"], cfg["barre_infos"])
-    bas = pied(var["clair"]()) + NOTE_PHOTOS
+    # Le numéro de téléphone ne se coupe jamais en fin de ligne.
+    tel = lambda t: t.replace(C.TEL, C.TEL.replace(" ", "\u00a0"))
+    tete = tel(entete(logo(), cfg["bandeau"], cfg["barre_infos"]))
+    bas = tel(pied(var["clair"]()) + NOTE_PHOTOS)
     (THEME / "parts").mkdir(exist_ok=True)
     (THEME / "parts" / f"header-{n}.html").write_text(brut(tete) + "\n", encoding="utf-8")
     (THEME / "parts" / f"footer-{n}.html").write_text(brut(bas) + "\n", encoding="utf-8")
-    corps = cfg["page"]()
+    corps = tel(cfg["page"]())
     CONTENU.mkdir(parents=True, exist_ok=True)
     (CONTENU / f"accueil-{n}.html").write_text(corps + "\n", encoding="utf-8")
     # Aperçu local

@@ -115,7 +115,7 @@
 .p4-fleches button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface); color: var(--encre); cursor: pointer; display: grid; place-items: center; transition: background-color .25s, color .25s; }
 .p4-fleches button:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 .p4-fleches [data-sens="precedent"] .ico { rotate: 180deg; }
-.defilement__piste { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--marge)); padding-inline: var(--marge); }
+.defilement__piste { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marge); scrollbar-width: none; margin-inline: calc(-1 * var(--marge)); padding-inline: var(--marge); }
 .defilement__piste::-webkit-scrollbar { display: none; }
 .p4-membres { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 23%); gap: 1rem; padding-bottom: .5rem; }
 .p4-membre { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--carte); padding: .75rem .75rem 1.25rem; display: grid; gap: .2rem; }
