@@ -77,7 +77,7 @@ def equipe_une(pfx, nom_section, titre="Les praticiens du cabinet", surtitre=Non
         vignettes.append(f'<li><button type="button" class="equipe-une__vignette" data-fiche="{i}" aria-label="{escape(n)}"><img src="{C.portrait(C.PORTRAIT_UNIQUE, 200, 200)}" alt=""></button></li>')
         fiches.append(f'<article class="equipe-une__fiche" data-fiche="{i}"{"" if i == 0 else " hidden"}><img class="equipe-une__photo" src="{C.portrait(C.PORTRAIT_UNIQUE, 720, 860)}" alt="" loading="lazy">'
                       f'<div class="equipe-une__texte"><p class="equipe-une__role">Chirurgien-dentiste</p><h3>{escape(n)}</h3>'
-                      f'<p>Domaine d\'exercice privilégié : <mark class="a-confirmer">[à confirmer avec le cabinet]</mark></p>'
+                      f'<p>Formation et parcours : <mark class="a-confirmer">[à compléter avec le cabinet]</mark></p>'
                       f'<p class="equipe-une__lien"><a class="lien-fleche" href="/equipe/">Voir la présentation</a></p></div></article>')
     tete = [p("L'équipe", surtitre)] if surtitre else []
     action = lien_fleche(*C.EQUIPE_BTN) if lien == "fleche" else boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])
@@ -488,7 +488,7 @@ def proposition_5():
         vignettes.append(f'<li><button type="button" class="p5-vignette" data-fiche="{i}" aria-label="{escape(n)}"><img src="{C.portrait(equipe[i], 200, 200)}" alt=""></button></li>')
         fiches.append(f'<article class="p5-fiche" data-fiche="{i}"{"" if i == 0 else " hidden"}><img class="p5-fiche__photo" src="{C.portrait(equipe[i], 720, 860)}" alt="" loading="lazy">'
                       f'<div class="p5-fiche__texte"><p class="p5-surtitre">Chirurgien-dentiste</p><h3>{escape(n)}</h3>'
-                      f'<p>Domaine d\'exercice privilégié : <mark class="a-confirmer">[à confirmer avec le cabinet]</mark></p>'
+                      f'<p>Formation et parcours : <mark class="a-confirmer">[à compléter avec le cabinet]</mark></p>'
                       f'<p class="p5-fiche__lien"><a class="lien-fleche" href="/equipe/">Voir la présentation</a></p></div></article>')
     m.append(groupe([
         groupe([p("L'équipe", "p5-surtitre"), h("Les praticiens du cabinet"), p(escape(C.EQUIPE_TXT)),

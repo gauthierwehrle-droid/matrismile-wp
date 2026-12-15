@@ -50,12 +50,13 @@ NP_TXT = ("Vous venez de vous installer à La Réunion, votre chirurgien-dentist
           "et prend le temps de vous expliquer, le cas échéant, les soins envisagés.")
 NP_BTN = ("Préparer mon premier rendez-vous", "/nouveaux-patients/")
 
-GLOBAL_H2 = "Des compétences complémentaires, un seul cabinet"
-GLOBAL_TXT = ("Chaque praticien du cabinet Matrismile a orienté son exercice vers un domaine particulier : esthétique, "
-              "prothèse, implantologie, parodontologie ou endodontie. Lorsqu'un traitement fait appel à plusieurs de "
-              "ces disciplines, les praticiens étudient votre situation ensemble et le mènent à bien sur place. Vous "
-              "bénéficiez ainsi d'un plan de traitement cohérent, d'un interlocuteur identifié et d'explications "
-              "claires à chaque étape.")
+GLOBAL_H2 = "Une équipe dentaire à votre écoute, au cœur de Saint-Denis"
+GLOBAL_TXT = ("Au sein du cabinet Matrismile, chirurgiens-dentistes, assistantes dentaires et secrétariat partagent un "
+              "même engagement : votre bien-être et la réussite de vos soins. Nos chirurgiens-dentistes, attachés à une "
+              "formation continue régulière, assurent l'ensemble de vos soins à Saint-Denis, du contrôle annuel aux "
+              "traitements les plus complets : soins esthétiques, prothèses, implants, soins des gencives et traitements "
+              "de canal. Chacun prend le temps de vous expliquer les solutions envisagées, afin de vous offrir une prise "
+              "en charge rassurante, professionnelle et personnalisée.")
 CHIFFRES = [("6", "chirurgiens-dentistes"), ("6", "domaines de soins"), ("1", "adresse en centre-ville")]
 GLOBAL_BTN = ("Découvrir l'équipe", "/equipe/")
 
