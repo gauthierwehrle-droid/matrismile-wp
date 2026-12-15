@@ -181,7 +181,7 @@ def proposition_2():
             p(escape(C.HERO_TXT), "chapo"),
             boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
         ], "p2-ouverture__texte"),
-        brut(f'<div class="p2-mosaique">{imgs}</div>'),
+        brut(f'<div class="p2-mosaique" data-apparition>{imgs}</div>'),
     ], "p2-ouverture", "section", "1. Ouverture"))
 
     chiffres_romains = ["I", "II", "III"]
