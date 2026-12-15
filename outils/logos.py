@@ -110,16 +110,16 @@ def icone3():
     return _svg("0 0 48 48", marque3(), "Matrismile")
 
 
-# ---------------------------------------------------------------- 4. Argile
+# ---------------------------------------------------------------- 4. Complet (bleu)
 
-def marque4(argile="#A4553A", sable="#E7C9A9"):
-    # Un soleil à demi levé, posé sur l'horizon en forme de sourire.
+def marque4(argile="#0B7FB8", sable="#BFE3F2"):
+    # Un disque clair, une dent stylisée en demi-lune et un sourire.
     return (f'<circle cx="26" cy="27" r="22" fill="{sable}"/>'
             f'<path d="M14 27a12 12 0 0 1 24 0Z" fill="{argile}"/>'
             f'<path d="M8 31Q26 44 44 31" fill="none" stroke="{argile}" stroke-width="3.6" stroke-linecap="round"/>')
 
 
-def logo4(encre="#2B211D", argile="#A4553A", sous_titre=True, marque=None):
+def logo4(encre="#0E1E2E", argile="#0B7FB8", sous_titre=True, marque=None):
     mot, w = texte("Matrismile", "sora-latin-600-normal.woff2", 28, 60, 30, espacement=-0.5)
     corps = (marque or marque4()) + f'<path d="{mot}" fill="{encre}"/>'
     if sous_titre:
@@ -130,12 +130,12 @@ def logo4(encre="#2B211D", argile="#A4553A", sous_titre=True, marque=None):
 
 
 def icone4():
-    return _svg("0 0 52 52", f'<rect width="52" height="52" rx="12" fill="#FBF6EF"/>' + marque4(), "Matrismile")
+    return _svg("0 0 52 52", f'<rect width="52" height="52" rx="12" fill="#F4F8FB"/>' + marque4(), "Matrismile")
 
 
 LOGOS = {
     1: (logo1, icone1, {"clair": lambda: logo1("#F3EFE8", "#B9CBC6")}),
     2: (logo2, icone2, {"clair": lambda: logo2()}),
     3: (logo3, icone3, {"clair": lambda: logo3("#F5F9FD", sarcelle="#2A6FD6")}),
-    4: (logo4, icone4, {"clair": lambda: logo4("#FBF6EF", "#E7C9A9", marque=marque4("#6E3423", "#E7C9A9"))}),
+    4: (logo4, icone4, {"clair": lambda: logo4("#F4F8FB", "#BFE3F2", marque=marque4("#0B7FB8", "#E4F2F9"))}),
 }
