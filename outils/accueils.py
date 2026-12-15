@@ -527,7 +527,7 @@ def proposition_6():
     vues = [("echange", "Le cabinet", "Un praticien échange avec une patiente dans une salle de soins lumineuse"),
             ("cabinet", "Les salles de soins", "Une salle de soins claire et équipée"),
             ("sourire", "Votre sourire", "Une patiente souriante")]
-    diapo = "".join(f'<img class="p6-diapo__vue" src="{ph(C.PH[k], 2000)}" alt="{escape(a)}"{"" if i == 0 else " loading=\"lazy\""}>' for i, (k, _, a) in enumerate(vues))
+    diapo = "".join(f'<img class="p6-diapo__vue" src="{ph(C.PH[k], 1700)}" alt="{escape(a)}"{"" if i == 0 else " loading=\"lazy\""}>' for i, (k, _, a) in enumerate(vues))
     nav = "".join(f'<button type="button"><span>0{i + 1}</span>{escape(t)}<i aria-hidden="true"></i></button>' for i, (_, t, _) in enumerate(vues))
     m.append(groupe([
         brut(f'<div class="p6-diapo" data-diapo>{diapo}<div class="p6-diapo__voile" aria-hidden="true"></div>'
