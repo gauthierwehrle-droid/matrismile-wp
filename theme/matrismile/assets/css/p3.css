@@ -1,0 +1,161 @@
+/* Proposition 3 : Lagon moderne. Photo plein écran, cartes qui se chevauchent, sarcelle profonde et corail. */
+.p3 {
+	--fond: #FFF8F2; --surface: #FFFFFF; --encre: #13201F; --encre-douce: #4B5B59; --trait: #EADFD3;
+	--accent: #E2735A; --accent-2: #CC5F47; --accent-encre: #FFFFFF; --sarcelle: #0E5C5A; --sarcelle-2: #0A4644; --creme: #FFF8F2;
+	--police-titre: 'Bricolage Grotesque', system-ui, sans-serif; --police-texte: 'DM Sans', system-ui, sans-serif;
+	--rayon: 999px; --carte: 20px; --entete-h: 80px;
+}
+.p3 h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
+.p3 h3 { font-weight: 600; letter-spacing: -0.02em; }
+.p3 em { font-style: normal; color: var(--accent); }
+.p3 .lien-fleche { display: inline-flex; gap: .5rem; align-items: center; font-weight: 700; color: var(--sarcelle); text-decoration: none; }
+.p3 .lien-fleche::after { content: "→"; transition: translate .3s var(--sortie); }
+.p3 .lien-fleche:hover::after { translate: 4px 0; }
+.p3 .btn--secondaire:hover, .p3 .wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--sarcelle); border-color: var(--sarcelle); color: #fff; }
+
+/* En-tête */
+.p3 .entete { background: var(--creme); }
+.p3 .entete.est-reduit { box-shadow: 0 10px 30px -20px rgba(19, 32, 31, .35); }
+.p3 .bandeau-info { background: var(--sarcelle); color: #E6F1EF; }
+.p3 .entete__logo svg { height: 40px; }
+.p3 .menu__lien { font-weight: 500; border-radius: 999px; }
+.p3 .menu__lien:hover { background: #F6E9DD; }
+.p3 .menu__sous { background: var(--surface); border-radius: 18px; box-shadow: 0 24px 60px -20px rgba(19, 32, 31, .28); }
+.p3 .menu__sous a { border-radius: 12px; }
+.p3 .menu__sous a:hover { background: var(--fond); color: var(--sarcelle); }
+.p3 .entete__tel { color: var(--sarcelle); }
+@media (max-width: 1020px) { .p3 .menu { background: var(--creme); } .p3 .menu__lien { font-family: var(--police-titre); font-weight: 600; } }
+
+/* 1. Ouverture plein écran */
+.p3-ouverture { position: relative; isolation: isolate; min-height: min(88vh, 860px); display: grid; align-items: center; margin: 0 clamp(.5rem, 1.2vw, 1rem); border-radius: 28px; overflow: hidden; color: #fff; }
+.p3-ouverture__fond { position: absolute; inset: 0; z-index: -2; }
+.p3-ouverture__fond img { object-position: 60% 40%; }
+.p3-ouverture::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 42, 41, .92) 0%, rgba(8, 42, 41, .72) 42%, rgba(8, 42, 41, .1) 75%); }
+.p3-ouverture__texte { width: min(100% - 2 * var(--marge), var(--largeur)); margin: 0 auto; padding-block: 5rem 9rem; }
+.p3-ouverture__texte > * { max-width: 720px; }
+.p3 .pastille { display: inline-flex; align-items: center; gap: .6rem; font-size: .85rem; font-weight: 600; padding: .45rem 1rem .45rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .14); backdrop-filter: blur(6px); margin-bottom: 1.75rem; }
+.p3 .pastille__point { width: 8px; height: 8px; border-radius: 50%; background: #7FE0B0; box-shadow: 0 0 0 4px rgba(127, 224, 176, .25); }
+.p3-ouverture h1 { font-size: clamp(2.6rem, 5.6vw, 4.9rem); line-height: .98; font-weight: 700; letter-spacing: -0.045em; }
+.p3-ouverture h1 em { color: #FFC4B4; }
+.p3-ouverture .chapo { margin-top: 1.5rem; font-size: 1.12rem; color: rgba(255, 255, 255, .86); max-width: 56ch; }
+.p3-ouverture .wp-block-buttons { margin-top: 2.25rem; }
+.p3-ouverture .is-style-outline > .wp-block-button__link { color: #fff; border-color: rgba(255, 255, 255, .6); }
+.p3-ouverture .is-style-outline > .wp-block-button__link:hover { background: #fff; color: var(--sarcelle); border-color: #fff; }
+.p3-badge { position: absolute; right: clamp(1.5rem, 6vw, 6rem); bottom: clamp(6.5rem, 12vw, 9rem); width: 150px; height: 150px; display: grid; place-items: center; color: #fff; }
+.p3-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: p3-tourne 26s linear infinite; }
+.p3-badge text { fill: #fff; font: 700 15.5px var(--police-titre); letter-spacing: .06em; text-transform: uppercase; }
+.p3-badge__dent { width: 74px; height: 74px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+@keyframes p3-tourne { to { rotate: 360deg; } }
+@media (max-width: 760px) { .p3-badge { display: none; } .p3-ouverture::before { background: linear-gradient(180deg, rgba(8, 42, 41, .55), rgba(8, 42, 41, .92) 60%); } .p3-ouverture { align-items: end; } }
+
+/* 2. Rendez-vous : carte qui chevauche l'ouverture */
+.p3-rdv { position: relative; z-index: 3; margin-top: -5.5rem !important; }
+.p3-rdv__carte { background: var(--surface); border-radius: var(--carte); box-shadow: 0 30px 70px -35px rgba(19, 32, 31, .45); padding: clamp(1.75rem, 3.5vw, 2.75rem); display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 2.25fr); gap: 2.5rem; align-items: start; }
+.p3-rdv__tete { display: grid; gap: .9rem; justify-items: start; }
+.p3-rdv__tete h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.p3-rdv__etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.p3-etape { background: var(--fond); border-radius: 16px; padding: 1.4rem; font-size: .98rem; }
+.p3-etape__ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--sarcelle); color: #fff; margin-bottom: 1rem; }
+.p3 .copier { border-color: var(--trait); border-style: solid; }
+@media (max-width: 980px) { .p3-rdv__carte { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .p3-rdv__etapes { grid-template-columns: 1fr; } }
+
+/* 3. Nouveaux patients */
+.p3-np { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(3.5rem, 6vw, 5rem); }
+.p3-np__photo { border-radius: var(--carte); overflow: hidden; aspect-ratio: 5 / 4; }
+.p3-np__texte p { margin-block: 1.25rem 1.75rem; color: var(--encre-douce); font-size: 1.06rem; max-width: 58ch; }
+@media (max-width: 860px) { .p3-np { grid-template-columns: 1fr; } }
+
+/* 4. Prise en charge globale */
+.p3-global { background: var(--sarcelle); color: #E9F3F1; margin: 0 clamp(.5rem, 1.2vw, 1rem); border-radius: 28px; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+.p3-global__dedans { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.p3-global__texte p { margin-block: 1.25rem 2rem; color: #C8DEDA; font-size: 1.06rem; max-width: 64ch; }
+.p3-chiffres { display: grid; gap: 1rem; }
+.p3-chiffres li { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 1.4rem; border-radius: 18px; background: rgba(255, 255, 255, .07); }
+.p3-chiffres .chiffre__n { font-family: var(--police-titre); font-size: 3rem; line-height: 1; color: #FFC4B4; min-width: 1.2ch; }
+.p3-chiffres span { font-weight: 500; }
+@media (max-width: 860px) { .p3-global__dedans { grid-template-columns: 1fr; } }
+
+/* 5. Soins : cartes et icônes dessinées */
+.p3-soins { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+.p3-soins__tete { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.p3-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.p3-carte { position: relative; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--carte); padding: 1.6rem 1.6rem 1.4rem; display: grid; gap: .6rem; align-content: start; transition: translate .4s var(--sortie), box-shadow .4s var(--sortie), border-color .3s; }
+.p3-carte:hover { translate: 0 -4px; box-shadow: 0 24px 50px -30px rgba(19, 32, 31, .4); border-color: transparent; }
+.p3-carte__ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: #FCE7E1; color: var(--accent-2); margin-bottom: .4rem; transition: background-color .3s, color .3s; }
+.p3-carte:hover .p3-carte__ico { background: var(--accent); color: #fff; }
+.p3-carte h3 { font-size: 1.35rem; }
+.p3-carte h3 a { text-decoration: none; }
+.p3-carte h3 a::after { content: ""; position: absolute; inset: 0; }
+.p3-carte p { color: var(--encre-douce); font-size: .97rem; }
+.p3-carte__fleche { position: absolute; top: 1.6rem; right: 1.6rem; color: var(--sarcelle); opacity: .5; transition: opacity .3s, translate .3s var(--sortie); }
+.p3-carte:hover .p3-carte__fleche { opacity: 1; translate: 3px 0; }
+@media (max-width: 900px) { .p3-cartes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .p3-cartes { grid-template-columns: 1fr; } }
+
+/* 6. Équipe : bandeau qui défile doucement */
+.p3-equipe { padding-block: clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
+.p3-equipe__tete { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; margin-bottom: 2rem; }
+.p3-equipe__tete p { color: var(--encre-douce); max-width: 60ch; }
+.p3-defile { display: flex; width: max-content; animation: p3-defile 38s linear infinite; }
+.p3-defile:hover { animation-play-state: paused; }
+.p3-defile__liste { list-style: none; display: flex; gap: 1rem; padding-right: 1rem; }
+.p3-defile__liste li { width: 220px; flex: none; display: grid; gap: .75rem; font-weight: 600; }
+.p3-visage { aspect-ratio: 4 / 5; border-radius: var(--carte); background: var(--teinte); display: grid; place-items: center; font-family: var(--police-titre); font-size: 3rem; font-weight: 700; color: rgba(19, 32, 31, .55); }
+@keyframes p3-defile { to { translate: -50% 0; } }
+.p3-note { margin-top: 1.25rem !important; font-size: .85rem; color: var(--encre-douce); }
+@media (max-width: 860px) { .p3-equipe__tete { grid-template-columns: 1fr; } }
+
+/* 7. Équipements : panneaux qui s'ouvrent (le moment de la page) */
+.p3-equip { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+.p3-equip__tete { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.p3-equip__tete h2 { max-width: 18ch; }
+.p3-panneaux { display: flex; gap: .75rem; height: 460px; }
+.p3-panneau { position: relative; flex: 1; min-width: 0; border-radius: var(--carte); overflow: hidden; isolation: isolate; color: #fff; transition: flex-grow .7s var(--sortie); cursor: default; }
+.p3-panneau:first-child, .p3-panneaux:hover .p3-panneau:hover { flex-grow: 2.6; }
+.p3-panneaux:hover .p3-panneau:first-child:not(:hover) { flex-grow: 1; }
+.p3-panneau__photo { position: absolute; inset: 0; z-index: -2; }
+.p3-panneau::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 42, 41, .95), rgba(8, 42, 41, .2) 70%); }
+.p3-panneau__texte { position: absolute; inset: auto 0 0; padding: 1.5rem; }
+.p3-panneau__n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; margin-bottom: .9rem !important; }
+.p3-panneau h3 { font-size: 1.35rem; white-space: nowrap; }
+.p3-panneau__texte p:last-child { margin-top: .4rem; color: rgba(255, 255, 255, .85); max-width: 36ch; opacity: 0; transition: opacity .4s; }
+.p3-panneau:first-child .p3-panneau__texte p:last-child, .p3-panneaux:hover .p3-panneau:hover .p3-panneau__texte p:last-child { opacity: 1; }
+.p3-panneaux:hover .p3-panneau:first-child:not(:hover) .p3-panneau__texte p:last-child { opacity: 0; }
+@media (max-width: 860px) {
+	.p3-panneaux { flex-direction: column; height: auto; }
+	.p3-panneau { min-height: 260px; }
+	.p3-panneau__texte p:last-child { opacity: 1 !important; }
+	.p3-panneau h3 { white-space: normal; }
+}
+
+/* 8. Infos */
+.p3-infos { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1rem; padding-block: clamp(2rem, 4vw, 3rem); }
+.p3-carte-plan { border-radius: var(--carte); overflow: hidden; min-height: 460px; background: #E6EFED; }
+.p3-infos__texte { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--carte); padding: clamp(1.75rem, 3.5vw, 2.75rem); }
+.p3 .infos__liste { margin-block: 1.5rem 2rem; display: grid; gap: .9rem; }
+.p3 .infos__liste li { display: grid; gap: .1rem; }
+.p3 .infos__label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sarcelle); }
+@media (max-width: 860px) { .p3-infos { grid-template-columns: 1fr; } .p3-carte-plan { min-height: 320px; } }
+
+/* 9. Questions */
+.p3-faq { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 2rem 4rem; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+.p3-faq .faq__liste { display: grid; gap: .75rem; }
+.p3-faq .wp-block-details { background: var(--surface); border: 1px solid var(--trait); border-radius: 16px; padding-inline: 1.5rem; }
+.p3-faq .wp-block-details summary { padding-block: 1.15rem; }
+.p3-faq .wp-block-details[open] { border-color: var(--sarcelle); }
+@media (max-width: 860px) { .p3-faq { grid-template-columns: 1fr; } }
+
+/* 10. Fin de page */
+.p3-fin { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.p3-fin__dedans { background: var(--accent); color: #fff; border-radius: 28px; padding: clamp(2.5rem, 6vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: center; }
+.p3-fin h2 { grid-row: span 2; font-size: clamp(2rem, 4vw, 3.2rem); }
+.p3-fin p { color: #FFF1EC; }
+.p3-fin .wp-block-button:not(.is-style-outline) > .wp-block-button__link { background: var(--encre); }
+.p3-fin .wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover { background: var(--sarcelle-2); }
+.p3-fin .is-style-outline > .wp-block-button__link:hover { background: #fff; color: var(--accent-2); border-color: #fff; }
+@media (max-width: 860px) { .p3-fin__dedans { grid-template-columns: 1fr; } .p3-fin h2 { grid-row: auto; } }
+
+/* Pied */
+.p3 .pied { background: var(--sarcelle-2); color: #CFE2DE; }
+.p3 .pied__titre { color: #FFC4B4; }

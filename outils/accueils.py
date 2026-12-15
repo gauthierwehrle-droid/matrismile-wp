@@ -1,0 +1,457 @@
+#!/usr/bin/env python3
+"""Génère les 4 propositions de page d'accueil Matrismile.
+
+Sorties :
+- theme/matrismile/parts/header-N.html, footer-N.html (en-tête avec le menu réel, pied de page)
+- plugin/matrismile-demo/content/accueil-N.html (contenu en blocs WordPress, éditable)
+- theme/matrismile/assets/logos/ et /mnt/project-files/logos/ (logos SVG)
+- /tmp/prev/pN.html (aperçu local hors WordPress)
+
+Usage : python3 outils/accueils.py
+"""
+import sys
+from html import escape
+from pathlib import Path
+
+import contenu as C
+import logos as L
+from blocs import boutons, brut, details, groupe, h, image, liste, p
+from communs import entete, icone, initiales, pied
+
+RACINE = Path(__file__).resolve().parent.parent
+THEME = RACINE / "theme" / "matrismile"
+CONTENU = RACINE / "plugin" / "matrismile-demo" / "content"
+
+NOTE_PHOTOS = '<p class="note-illustration">Proposition de mise en page : photos d\'illustration libres de droits, à remplacer par celles du cabinet.</p>'
+
+
+def lien_fleche(label, url, classe="lien-fleche"):
+    return p(f'<a class="{classe}" href="{url}">{escape(label)}</a>')
+
+
+def chiffre_html(n, label, classe_n="chiffre__n"):
+    return f'<strong class="{classe_n} compteur">{n}</strong> <span>{escape(label)}</span>'
+
+
+def faq_blocs():
+    return [details(escape(q), r) for q, r in C.FAQ]
+
+
+def infos_liste(classe="infos__liste"):
+    items = []
+    for label, val in C.INFOS:
+        v = escape(val)
+        if label == "Téléphone":
+            v = f'<a href="{C.TEL_URL}">{v}</a>'
+        elif label == "E-mail":
+            v = f'<a href="{C.MAIL_URL}">{v}</a>'
+        elif label in ("Horaires", "Accès"):
+            v += ' <mark class="a-confirmer">[à confirmer]</mark>'
+        items.append(f'<span class="infos__label">{label}</span> <span class="infos__val">{v}</span>')
+    return liste(items, classe)
+
+
+def carte_html(classe="carte"):
+    return brut(f'<div class="{classe}"><iframe title="Plan d\'accès au cabinet Matrismile, 23 rue Félix Guyon à Saint-Denis" '
+                f'src="{C.CARTE_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>')
+
+
+def btn_rdv_final():
+    return boutons([("Appeler le cabinet", C.TEL_URL, None), ("Écrire au secrétariat", C.MAIL_URL, "is-style-outline"),
+                    ("Nouveaux patients", "/nouveaux-patients/", "is-style-outline")])
+
+
+def insec(t):
+    """Empêche la coupure de « Saint-Denis » et « La Réunion » en fin de ligne (balisage seulement)."""
+    return t.replace("Saint-Denis", '<span class="insecable">Saint-Denis</span>')
+
+
+def h1_avec_accent():
+    return h(insec('Cabinet dentaire Matrismile, <em>au cœur de Saint-Denis de La Réunion</em>'), 1)
+
+
+# =====================================================================================
+# 1. SOBRE MINÉRAL
+# =====================================================================================
+
+def proposition_1():
+    ph = C.photo
+    m = []
+    # 1. Ouverture
+    m.append(groupe([
+        groupe([
+            p(f'<span class="pastille__point"></span>{C.PASTILLE}', "pastille"),
+            h1_avec_accent(),
+            p(escape(C.HERO_TXT), "chapo"),
+            boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
+        ], "p1-ouverture__texte"),
+        image(ph(C.PH["echange"], 1100), "Un praticien échange avec une patiente dans une salle de soins lumineuse", "p1-ouverture__photo"),
+        brut('<p class="p1-ouverture__geant" aria-hidden="true">matrismile</p>'),
+    ], "p1-ouverture", "section", "1. Ouverture"))
+
+    # 2. Prendre rendez-vous en 3 étapes
+    etapes = [groupe([p(str(i + 1), "p1-etape__n"), p(escape(t), "p1-etape__t")], "p1-etape") for i, t in enumerate(C.RDV_ETAPES)]
+    m.append(groupe([
+        groupe([
+            h(C.RDV_H2),
+            brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>'),
+            boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, "is-style-outline")]),
+        ], "p1-rdv__tete"),
+        groupe(etapes, "p1-rdv__etapes"),
+    ], "p1-rdv dedans", "section", "2. Prendre rendez-vous en 3 étapes"))
+
+    # 3. Nouveaux patients
+    m.append(groupe([
+        image(ph(C.PH["attente"], 1000), "L'espace d'accueil du cabinet", "p1-np__photo"),
+        groupe([h(insec(escape(C.NP_H2))), p(escape(C.NP_TXT)), lien_fleche(*C.NP_BTN)], "p1-np__texte"),
+    ], "p1-np dedans", "section", "3. Nouveaux patients"))
+
+    # 4. Une prise en charge globale
+    m.append(groupe([
+        h(escape(C.GLOBAL_H2), 2, "p1-global__titre"),
+        groupe([p(escape(C.GLOBAL_TXT), "p1-global__txt"), lien_fleche(*C.GLOBAL_BTN)], "p1-global__corps"),
+        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p1-chiffres"),
+    ], "p1-global dedans", "section", "4. Une prise en charge globale"))
+
+    # 5. Nos soins (index éditorial)
+    lignes = []
+    for nom, desc, url, ico in C.SOINS:
+        lignes.append(groupe([
+            brut(icone(ico, "ico p1-soin__ico", 28)),
+            h(f'<a href="{url}">{escape(nom)}</a>', 3, "p1-soin__nom"),
+            p(escape(desc[0].upper() + desc[1:]), "p1-soin__desc"),
+            brut(icone("fleche", "ico p1-soin__fleche", 22)),
+        ], "p1-soin"))
+    m.append(groupe([
+        groupe([h(insec(escape(C.SOINS_H2))), lien_fleche(*C.SOINS_BTN)], "p1-soins__tete"),
+        groupe(lignes, "p1-soins__liste"),
+    ], "p1-soins dedans", "section", "5. Nos soins"))
+
+    # 6. L'équipe
+    monos = "".join(f'<li><span class="p1-mono">{initiales(n)}</span><span class="p1-mono__nom">{escape(n)}</span></li>' for n in C.PRATICIENS)
+    m.append(groupe([
+        groupe([
+            groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT)), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p1-equipe__texte"),
+            groupe([brut(f'<ul class="p1-monos">{monos}</ul>'), p("Portraits de l'équipe à venir (séance photo au cabinet).", "p1-equipe__note")], "p1-equipe__visages"),
+        ], "p1-equipe__dedans dedans"),
+    ], "p1-equipe", "section", "6. L'équipe"))
+
+    # 7. Équipements : parcours qui se déroule au défilement
+    photos = [("scan", "Empreinte optique sur écran"), ("ecran", "Un praticien présente une modélisation à l'écran"),
+              ("prothese", "Une pièce prothétique réalisée sur mesure"), ("levres", "Un sourire après la pose")]
+    vignettes = "".join(f'<img src="{ph(C.PH[k], 900)}" alt="{escape(a)}" data-vignette="{i + 1}" loading="lazy">' for i, (k, a) in enumerate(photos))
+    pas = [groupe([p(f"{i + 1}", "p1-pas__n"), h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p1-pas parcours__etape") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
+    m.append(groupe([
+        groupe([h(escape(C.EQUIP_H2)), brut(f'<div class="p1-parcours__images">{vignettes}</div>'), lien_fleche(*C.EQUIP_BTN)], "p1-parcours__fixe"),
+        groupe(pas, "p1-parcours__pas"),
+    ], "p1-parcours parcours dedans", "section", "7. Équipements, de l'empreinte à la pose"))
+
+    # 8. Infos pratiques et accès
+    m.append(groupe([
+        groupe([h(insec(escape(C.INFOS_H2))), p("Cabinet dentaire Matrismile", "p1-infos__nom"), infos_liste(),
+                boutons([("Itinéraire", C.ITINERAIRE, None), ("Appeler", C.TEL_URL, "is-style-outline"), ("Écrire", C.MAIL_URL, "is-style-outline")])], "p1-infos__texte"),
+        carte_html("p1-carte carte"),
+    ], "p1-infos dedans", "section", "8. Infos pratiques et accès"))
+
+    # 9. Questions fréquentes
+    m.append(groupe([h(C.FAQ_H2), groupe(faq_blocs(), "faq__liste")], "p1-faq faq dedans", "section", "9. Questions fréquentes"))
+
+    # 10. Prendre rendez-vous (fin de page)
+    m.append(groupe([groupe([h(escape(C.FIN_H2)), p(escape(C.FIN_TXT)), btn_rdv_final()], "p1-fin__dedans")],
+                    "p1-fin", "section", "10. Prendre rendez-vous"))
+    return "\n\n".join(m)
+
+
+
+# =====================================================================================
+# 2. NUIT
+# =====================================================================================
+
+def proposition_2():
+    ph = C.photo
+    m = []
+    mosaique = [("cabinet", "Une salle de soins du cabinet"), ("duo", "Deux praticiens au fauteuil"),
+                ("echange", "Un praticien échange avec une patiente"), ("fauteuil", "Un fauteuil de soins"),
+                ("ecran", "Un praticien présente un plan de traitement à l'écran")]
+    imgs = "".join(f'<figure class="p2-mosaique__{i + 1}"><img src="{ph(C.PH[k], 1400 if i == 2 else 700)}" alt="{escape(a)}"></figure>' for i, (k, a) in enumerate(mosaique))
+    m.append(groupe([
+        groupe([
+            p(C.PASTILLE, "pastille"),
+            h1_avec_accent(),
+            p(escape(C.HERO_TXT), "chapo"),
+            boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
+        ], "p2-ouverture__texte"),
+        brut(f'<div class="p2-mosaique">{imgs}</div>'),
+    ], "p2-ouverture", "section", "1. Ouverture"))
+
+    chiffres_romains = ["I", "II", "III"]
+    etapes = [groupe([p(chiffres_romains[i], "p2-etape__n"), p(escape(t))], "p2-etape") for i, t in enumerate(C.RDV_ETAPES)]
+    m.append(groupe([
+        groupe([h(C.RDV_H2), brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>')], "p2-rdv__tete"),
+        groupe(etapes, "p2-rdv__etapes"),
+        boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, "is-style-outline")]),
+    ], "p2-rdv dedans", "section", "2. Prendre rendez-vous en 3 étapes"))
+
+    m.append(groupe([
+        groupe([h(insec(escape(C.NP_H2))), p(escape(C.NP_TXT)), boutons([(C.NP_BTN[0], C.NP_BTN[1], None)])], "p2-np__texte"),
+        image(ph(C.PH["attente"], 1000), "L'espace d'accueil du cabinet", "p2-np__photo"),
+    ], "p2-np dedans", "section", "3. Nouveaux patients"))
+
+    m.append(groupe([groupe([
+        h(escape(C.GLOBAL_H2)),
+        p(escape(C.GLOBAL_TXT), "p2-global__txt"),
+        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p2-chiffres"),
+        boutons([(C.GLOBAL_BTN[0], C.GLOBAL_BTN[1], "is-style-outline")]),
+    ], "p2-global__dedans dedans")], "p2-global", "section", "4. Une prise en charge globale"))
+
+    tuiles_ph = {"esthetique": "sourire", "prothese-fixe": "prothese", "prothese-amovible": "examen", "implant": "implant", "gencive": "miroir", "canal": "radio"}
+    tuiles = []
+    for nom, desc, url, ico in C.SOINS:
+        tuiles.append(groupe([
+            image(ph(C.PH[tuiles_ph[ico]], 800), "", "p2-tuile__photo"),
+            groupe([h(f'<a href="{url}">{escape(nom)}</a>', 3), p(escape(desc[0].upper() + desc[1:]))], "p2-tuile__texte"),
+        ], "p2-tuile"))
+    m.append(groupe([
+        groupe([h(insec(escape(C.SOINS_H2))), lien_fleche(*C.SOINS_BTN)], "p2-soins__tete"),
+        groupe(tuiles, "p2-tuiles"),
+    ], "p2-soins dedans", "section", "5. Nos soins"))
+
+    portraits = "".join(f'<li><span class="p2-portrait"><span>{initiales(n)}</span></span><span class="p2-portrait__nom">{escape(n)}</span><span class="p2-portrait__role">Chirurgien-dentiste</span></li>' for n in C.PRATICIENS)
+    m.append(groupe([
+        groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT))], "p2-equipe__tete"),
+        brut(f'<ul class="p2-portraits">{portraits}</ul>'),
+        groupe([p("Portraits de l'équipe à venir (séance photo au cabinet).", "p2-note"), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p2-equipe__pied"),
+    ], "p2-equipe dedans", "section", "6. L'équipe"))
+
+    icos = ["camera", "ecran", "usinage", "pose"]
+    pas = [groupe([brut(icone(icos[i], "ico", 30)), p(f"0{i + 1}", "p2-pas__n"), h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p2-pas") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
+    m.append(groupe([
+        groupe([h(escape(C.EQUIP_H2)), lien_fleche(*C.EQUIP_BTN)], "p2-equip__tete"),
+        groupe(pas, "p2-frise apparition"),
+    ], "p2-equip dedans", "section", "7. Équipements, de l'empreinte à la pose"))
+
+    m.append(groupe([
+        groupe([h(insec(escape(C.INFOS_H2))), infos_liste(),
+                boutons([("Itinéraire", C.ITINERAIRE, None), ("Appeler", C.TEL_URL, "is-style-outline"), ("Écrire", C.MAIL_URL, "is-style-outline")])], "p2-infos__texte"),
+        carte_html("p2-carte carte"),
+    ], "p2-infos dedans", "section", "8. Infos pratiques et accès"))
+
+    m.append(groupe([h(C.FAQ_H2), groupe(faq_blocs(), "faq__liste")], "p2-faq faq dedans", "section", "9. Questions fréquentes"))
+
+    m.append(groupe([
+        image(ph(C.PH["fauteuil_blanc"], 1800), "", "p2-fin__fond"),
+        groupe([h(escape(C.FIN_H2)), p(escape(C.FIN_TXT)), btn_rdv_final()], "p2-fin__texte"),
+    ], "p2-fin", "section", "10. Prendre rendez-vous"))
+    return "\n\n".join(m)
+
+
+# =====================================================================================
+# 3. LAGON MODERNE
+# =====================================================================================
+
+def proposition_3():
+    ph = C.photo
+    m = []
+    badge = ('<div class="p3-badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="p3-cercle" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>'
+             '<text><textPath href="#p3-cercle" textLength="482">Nouveaux patients accueillis · Saint-Denis · La Réunion ·</textPath></text></svg>'
+             f'<span class="p3-badge__dent">{icone("pose", "ico", 34)}</span></div>')
+    m.append(groupe([
+        image(ph(C.PH["soin"], 2000), "Un chirurgien-dentiste au fauteuil, en plein soin", "p3-ouverture__fond"),
+        groupe([
+            p(f'<span class="pastille__point"></span>{C.PASTILLE}', "pastille"),
+            h1_avec_accent(),
+            p(escape(C.HERO_TXT), "chapo"),
+            boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
+        ], "p3-ouverture__texte"),
+        brut(badge),
+    ], "p3-ouverture", "section", "1. Ouverture"))
+
+    icos = ["tel", "mail", "horloge"]
+    etapes = [groupe([brut(f'<span class="p3-etape__ico">{icone(icos[i], "ico", 22)}</span>'), p(escape(t))], "p3-etape") for i, t in enumerate(C.RDV_ETAPES)]
+    m.append(groupe([groupe([
+        groupe([h(C.RDV_H2), brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>'),
+                boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, None)])], "p3-rdv__tete"),
+        groupe(etapes, "p3-rdv__etapes"),
+    ], "p3-rdv__carte")], "p3-rdv dedans", "section", "2. Prendre rendez-vous en 3 étapes"))
+
+    m.append(groupe([
+        image(ph(C.PH["attente"], 1000), "L'espace d'accueil du cabinet", "p3-np__photo"),
+        groupe([h(insec(escape(C.NP_H2))), p(escape(C.NP_TXT)), boutons([(C.NP_BTN[0], C.NP_BTN[1], None)])], "p3-np__texte"),
+    ], "p3-np dedans", "section", "3. Nouveaux patients"))
+
+    m.append(groupe([groupe([
+        groupe([h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), boutons([(C.GLOBAL_BTN[0], C.GLOBAL_BTN[1], None)])], "p3-global__texte"),
+        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p3-chiffres"),
+    ], "p3-global__dedans dedans")], "p3-global", "section", "4. Une prise en charge globale"))
+
+    cartes = []
+    for nom, desc, url, ico in C.SOINS:
+        cartes.append(groupe([
+            brut(f'<span class="p3-carte__ico">{icone(ico, "ico", 30)}</span>'),
+            h(f'<a href="{url}">{escape(nom)}</a>', 3),
+            p(escape(desc[0].upper() + desc[1:])),
+            brut(f'<span class="p3-carte__fleche">{icone("fleche", "ico", 20)}</span>'),
+        ], "p3-carte"))
+    m.append(groupe([
+        groupe([h(insec(escape(C.SOINS_H2))), lien_fleche(*C.SOINS_BTN)], "p3-soins__tete"),
+        groupe(cartes, "p3-cartes"),
+    ], "p3-soins dedans", "section", "5. Nos soins"))
+
+    teintes = ["#F6D9CE", "#CFE3DF", "#F3E6CC", "#DCE6EF", "#E9D9E4", "#D8E8D2"]
+    def bande(cache=False):
+        items = "".join(f'<li style="--teinte:{teintes[i]}"><span class="p3-visage">{initiales(n)}</span><span>{escape(n)}</span></li>' for i, n in enumerate(C.PRATICIENS))
+        return f'<ul class="p3-defile__liste"{" aria-hidden=\"true\"" if cache else ""}>{items}</ul>'
+    m.append(groupe([
+        groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT)), boutons([(C.EQUIPE_BTN[0], C.EQUIPE_BTN[1], "is-style-outline")])], "p3-equipe__tete dedans"),
+        brut(f'<div class="p3-defile">{bande()}{bande(True)}</div>'),
+        p("Portraits de l'équipe à venir (séance photo au cabinet).", "p3-note dedans"),
+    ], "p3-equipe", "section", "6. L'équipe"))
+
+    photos = ["scan", "ecran", "prothese", "levres"]
+    panneaux = []
+    for i, (t, d) in enumerate(C.EQUIP_ETAPES):
+        panneaux.append(groupe([
+            image(ph(C.PH[photos[i]], 900), "", "p3-panneau__photo"),
+            groupe([p(f"{i + 1}", "p3-panneau__n"), h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p3-panneau__texte"),
+        ], "p3-panneau"))
+    m.append(groupe([
+        groupe([h(escape(C.EQUIP_H2)), lien_fleche(*C.EQUIP_BTN)], "p3-equip__tete"),
+        groupe(panneaux, "p3-panneaux"),
+    ], "p3-equip dedans", "section", "7. Équipements, de l'empreinte à la pose"))
+
+    m.append(groupe([
+        carte_html("p3-carte-plan carte"),
+        groupe([h(insec(escape(C.INFOS_H2))), infos_liste(),
+                boutons([("Itinéraire", C.ITINERAIRE, None), ("Appeler", C.TEL_URL, "is-style-outline"), ("Écrire", C.MAIL_URL, "is-style-outline")])], "p3-infos__texte"),
+    ], "p3-infos dedans", "section", "8. Infos pratiques et accès"))
+
+    m.append(groupe([h(C.FAQ_H2), groupe(faq_blocs(), "faq__liste")], "p3-faq faq dedans", "section", "9. Questions fréquentes"))
+
+    m.append(groupe([groupe([h(escape(C.FIN_H2)), p(escape(C.FIN_TXT)), btn_rdv_final()], "p3-fin__dedans")], "p3-fin dedans", "section", "10. Prendre rendez-vous"))
+    return "\n\n".join(m)
+
+
+# =====================================================================================
+# 4. COMPLET ET INTERACTIF
+# =====================================================================================
+
+def proposition_4():
+    ph = C.photo
+    m = []
+    m.append(groupe([
+        groupe([
+            p(f'<span class="pastille__point"></span>{C.PASTILLE}', "pastille"),
+            h1_avec_accent(),
+            p(escape(C.HERO_TXT), "chapo"),
+            boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
+        ], "p4-ouverture__texte"),
+        image(ph(C.PH["echange"], 1200), "Un praticien échange avec une patiente dans une salle de soins lumineuse", "p4-ouverture__photo"),
+        brut('<ul class="p4-reperes">'
+             f'<li>{icone("horloge", "ico", 26)}<span><strong>Du lundi au vendredi</strong>de 8 h à 17 h 30</span></li>'
+             f'<li>{icone("tel", "ico", 26)}<span><strong><a href="{C.TEL_URL}">{C.TEL}</a></strong>Secrétariat, aux heures d\'ouverture</span></li>'
+             f'<li>{icone("urgence", "ico", 26)}<span><strong><a href="/urgences-dentaires/">Une urgence ?</a></strong>Que faire, et qui appeler</span></li>'
+             '</ul>'),
+    ], "p4-ouverture dedans", "section", "1. Ouverture"))
+
+    etapes = [groupe([p(str(i + 1), "p4-etape__n"), p(escape(t))], "p4-etape") for i, t in enumerate(C.RDV_ETAPES)]
+    m.append(groupe([
+        groupe([h(C.RDV_H2), groupe([brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>'),
+                                     boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, None)])], "p4-rdv__actions")], "p4-rdv__tete"),
+        groupe(etapes, "p4-rdv__etapes"),
+    ], "p4-rdv dedans", "section", "2. Prendre rendez-vous en 3 étapes"))
+
+    m.append(groupe([
+        image(ph(C.PH["attente"], 1000), "L'espace d'accueil du cabinet", "p4-np__photo"),
+        groupe([h(insec(escape(C.NP_H2))), p(escape(C.NP_TXT)), boutons([(C.NP_BTN[0], C.NP_BTN[1], None)])], "p4-np__texte"),
+    ], "p4-np dedans", "section", "3. Nouveaux patients"))
+
+    m.append(groupe([groupe([
+        groupe([h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), lien_fleche(*C.GLOBAL_BTN)], "p4-global__texte"),
+        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p4-chiffres"),
+    ], "p4-global__dedans dedans")], "p4-global", "section", "4. Une prise en charge globale"))
+
+    tuiles_ph = {"esthetique": "sourire", "prothese-fixe": "prothese", "prothese-amovible": "examen", "implant": "implant", "gencive": "miroir", "canal": "radio"}
+    panneaux = []
+    for nom, desc, url, ico in C.SOINS:
+        panneaux.append(groupe([
+            brut(f'<span class="onglets__ico" hidden>{icone(ico, "ico", 26)}</span>'),
+            groupe([h(escape(nom), 3), p(escape(desc[0].upper() + desc[1:])), boutons([("En savoir plus", url, None)])], "onglets__texte"),
+            image(ph(C.PH[tuiles_ph[ico]], 900), "", "onglets__photo"),
+        ], "onglets__panneau"))
+    m.append(groupe([
+        groupe([h(insec(escape(C.SOINS_H2))), lien_fleche(*C.SOINS_BTN)], "p4-soins__tete"),
+        groupe(panneaux, "onglets"),
+    ], "p4-soins dedans", "section", "5. Nos soins"))
+
+    cartes = "".join(f'<li class="p4-membre"><span class="p4-membre__visage">{initiales(n)}</span><strong>{escape(n)}</strong><span>Chirurgien-dentiste</span></li>' for n in C.PRATICIENS)
+    cartes += '<li class="p4-membre p4-membre--equipe"><span class="p4-membre__visage">+</span><strong>Assistantes et secrétariat</strong><span>Reine-Claude et l\'équipe d\'accueil</span></li>'
+    m.append(groupe([
+        groupe([groupe([h(C.EQUIPE_H2), p(escape(C.EQUIPE_TXT))], "p4-equipe__intro"),
+                brut(f'<div class="p4-fleches"><button type="button" data-sens="precedent" aria-label="Précédent">{icone("fleche", "ico", 20)}</button><button type="button" data-sens="suivant" aria-label="Suivant">{icone("fleche", "ico", 20)}</button></div>')], "p4-equipe__tete"),
+        brut(f'<div class="defilement__piste"><ul class="p4-membres">{cartes}</ul></div>'),
+        groupe([p("Portraits de l'équipe à venir (séance photo au cabinet).", "p4-note"), lien_fleche(*C.EQUIPE_BTN)], "p4-equipe__pied"),
+    ], "p4-equipe dedans defilement", "section", "6. L'équipe").replace('<section class="wp-block-group p4-equipe dedans defilement">', '<section class="wp-block-group p4-equipe dedans defilement">', 1))
+
+    icos = ["camera", "ecran", "usinage", "pose"]
+    pas = [groupe([brut(f'<span class="p4-pas__ico">{icone(icos[i], "ico", 24)}</span>'), groupe([h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p4-pas__texte")], "p4-pas parcours__etape") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
+    m.append(groupe([
+        groupe([h(escape(C.EQUIP_H2)), image(ph(C.PH["scan"], 900), "Empreinte optique affichée sur une tablette", "p4-equip__photo"), lien_fleche(*C.EQUIP_BTN)], "p4-equip__tete"),
+        groupe(pas, "p4-frise"),
+    ], "p4-equip parcours dedans", "section", "7. Équipements, de l'empreinte à la pose"))
+
+    jours = [("Lundi", 1), ("Mardi", 2), ("Mercredi", 3), ("Jeudi", 4), ("Vendredi", 5), ("Samedi", 6), ("Dimanche", 0)]
+    tableau = "".join(f'<tr data-jour="{n}"><th scope="row">{j}</th><td>{"8 h – 17 h 30" if n in range(1, 6) else "Fermé"}</td></tr>' for j, n in jours)
+    m.append(groupe([
+        groupe([h(insec(escape(C.INFOS_H2))), infos_liste(),
+                boutons([("Itinéraire", C.ITINERAIRE, None), ("Appeler", C.TEL_URL, "is-style-outline"), ("Écrire", C.MAIL_URL, "is-style-outline")])], "p4-infos__texte"),
+        groupe([carte_html("p4-carte carte"), brut(f'<table class="p4-horaires"><caption>Horaires d\'ouverture <mark class="a-confirmer">[à confirmer]</mark></caption><tbody>{tableau}</tbody></table>')], "p4-infos__cote"),
+    ], "p4-infos dedans", "section", "8. Infos pratiques et accès"))
+
+    m.append(groupe([groupe([h(C.FAQ_H2), p("Une autre question ? Le secrétariat vous répond au 02 62 20 31 38.", "p4-faq__aide")], "p4-faq__tete"), groupe(faq_blocs(), "faq__liste")], "p4-faq faq dedans", "section", "9. Questions fréquentes"))
+
+    m.append(groupe([groupe([h(escape(C.FIN_H2)), p(escape(C.FIN_TXT)), btn_rdv_final()], "p4-fin__dedans dedans")], "p4-fin", "section", "10. Prendre rendez-vous"))
+    return "\n\n".join(m)
+
+
+PROPOSITIONS = {
+    1: {"nom": "Sobre minéral", "page": proposition_1, "bandeau": True, "barre_infos": False},
+    2: {"nom": "Nuit", "page": proposition_2, "bandeau": True, "barre_infos": False},
+    3: {"nom": "Lagon moderne", "page": proposition_3, "bandeau": True, "barre_infos": False},
+    4: {"nom": "Complet et interactif", "page": proposition_4, "bandeau": False, "barre_infos": True},
+}
+
+
+def ecrire(n):
+    cfg = PROPOSITIONS[n]
+    logo, ico, var = L.LOGOS[n]
+    # Logos
+    for dossier in (THEME / "assets" / "logos", Path("/mnt/project-files/logos")):
+        dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / f"logo-{n}.svg").write_text(logo(), encoding="utf-8")
+        (dossier / f"logo-{n}-clair.svg").write_text(var["clair"](), encoding="utf-8")
+        (dossier / f"icone-{n}.svg").write_text(ico(), encoding="utf-8")
+    tete = entete(logo(), cfg["bandeau"], cfg["barre_infos"])
+    bas = pied(var["clair"]()) + NOTE_PHOTOS
+    (THEME / "parts").mkdir(exist_ok=True)
+    (THEME / "parts" / f"header-{n}.html").write_text(brut(tete) + "\n", encoding="utf-8")
+    (THEME / "parts" / f"footer-{n}.html").write_text(brut(bas) + "\n", encoding="utf-8")
+    corps = cfg["page"]()
+    CONTENU.mkdir(parents=True, exist_ok=True)
+    (CONTENU / f"accueil-{n}.html").write_text(corps + "\n", encoding="utf-8")
+    # Aperçu local
+    a = "../../home/claude/matrismile-wp/theme/matrismile/assets"
+    a = str(THEME / "assets")
+    apercu = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+              f'<title>Proposition {n}</title><link rel="stylesheet" href="file://{a}/css/polices.css">'
+              f'<link rel="stylesheet" href="file://{a}/css/base.css"><link rel="stylesheet" href="file://{a}/css/p{n}.css"></head>'
+              f'<body class="mx p{n}"><div class="wp-site-blocks"><header class="wp-block-template-part">{tete}</header>'
+              f'<main class="wp-block-post-content">{corps}</main><footer class="wp-block-template-part">{bas}</footer></div>'
+              f'<script src="file://{a}/js/base.js"></script></body></html>')
+    Path("/tmp/prev").mkdir(exist_ok=True)
+    Path(f"/tmp/prev/p{n}.html").write_text(apercu, encoding="utf-8")
+    print(f"proposition {n} écrite ({len(corps)} caractères)")
+
+
+if __name__ == "__main__":
+    for n in (map(int, sys.argv[1:]) if len(sys.argv) > 1 else PROPOSITIONS):
+        ecrire(n)

@@ -1,0 +1,170 @@
+/* Proposition 2 : Nuit. Encre profonde, laiton, titres serif, mosaïque de photos. */
+.p2 {
+	--fond: #0D1418; --surface: #131D23; --surface-2: #19252C; --encre: #ECE6DA; --encre-douce: #A9B1AE; --trait: rgba(236, 230, 218, .14);
+	--accent: #C6A15B; --accent-2: #D9B877; --accent-encre: #0D1418;
+	--police-titre: 'Cormorant Garamond', Georgia, serif; --police-texte: 'Karla', system-ui, sans-serif;
+	--rayon: 2px; --entete-h: 92px;
+}
+.p2 h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; }
+.p2 h3 { font-weight: 600; }
+.p2 em { font-style: italic; color: var(--accent); }
+.p2 .btn, .p2 .wp-block-button__link { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; padding: 1.15em 1.8em; }
+.p2 .btn--secondaire:hover, .p2 .wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--encre); color: var(--fond); }
+.p2 .lien-fleche { color: var(--accent); text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; }
+.p2 .lien-fleche::after { content: " →"; }
+.p2 .copier { color: var(--accent); }
+.p2 mark.a-confirmer { background: rgba(198, 161, 91, .25); color: var(--encre); }
+
+/* En-tête */
+.p2 .entete { background: rgba(13, 20, 24, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--trait); }
+.p2 .bandeau-info { background: var(--accent); color: var(--accent-encre); font-weight: 500; }
+.p2 .entete__logo svg { height: 50px; }
+.p2 .menu__lien { font-weight: 500; letter-spacing: .02em; }
+.p2 .menu__lien:hover, .p2 .entete__tel:hover { color: var(--accent); }
+.p2 .menu__sous { background: var(--surface-2); border: 1px solid var(--trait); }
+.p2 .menu__sous a:hover { background: rgba(198, 161, 91, .12); color: var(--accent-2); }
+@media (max-width: 1020px) { .p2 .menu { background: var(--fond); } .p2 .menu__lien { font-family: var(--police-titre); font-size: 1.7rem; } }
+
+/* 1. Ouverture */
+.p2-ouverture { padding-top: clamp(3.5rem, 8vw, 7rem); }
+.p2-ouverture__texte { width: min(100% - 2 * var(--marge), 980px); margin: 0 auto; text-align: center; display: grid; justify-items: center; }
+.p2 .pastille { border: 1px solid var(--accent); color: var(--accent); padding: .4rem 1rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 2.25rem; }
+.p2-ouverture h1 { font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: .98; font-weight: 500; letter-spacing: -0.015em; }
+.p2-ouverture .chapo { margin-top: 2rem; max-width: 62ch; color: var(--encre-douce); font-size: 1.12rem; }
+.p2-ouverture .wp-block-buttons { margin-top: 2.5rem; justify-content: center; }
+.p2-mosaique { display: grid; grid-template-columns: 1fr 1fr 2.4fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; width: min(100% - 2 * var(--marge), 1400px); margin: clamp(3.5rem, 7vw, 6rem) auto 0; height: clamp(380px, 46vw, 640px); }
+.p2-mosaique figure { overflow: hidden; border-radius: 4px; background: var(--surface-2); }
+.p2-mosaique img { width: 100%; height: 100%; object-fit: cover; }
+.p2-mosaique__1 { grid-column: 1 / 3; grid-row: 1; translate: 0 18%; }
+.p2-mosaique__2 { grid-column: 1 / 3; grid-row: 2; translate: 0 18%; }
+.p2-mosaique__3 { grid-column: 3; grid-row: 1 / 3; }
+.p2-mosaique__4 { grid-column: 4 / 6; grid-row: 1; translate: 0 18%; }
+.p2-mosaique__5 { grid-column: 4 / 6; grid-row: 2; translate: 0 18%; }
+/* Le moment de la page : la mosaïque se resserre au défilement (navigateurs récents, sinon statique). */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.p2-mosaique__3 { animation: p2-ouvre linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+		.p2-mosaique__1, .p2-mosaique__2, .p2-mosaique__4, .p2-mosaique__5 { animation: p2-glisse linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+	}
+}
+@keyframes p2-ouvre { from { clip-path: inset(8% 10% 8% 10% round 4px); } to { clip-path: inset(0 0 0 0 round 4px); } }
+@keyframes p2-glisse { from { translate: 0 40%; opacity: .2; } to { translate: 0 0; opacity: 1; } }
+@media (max-width: 760px) {
+	.p2-mosaique { grid-template-columns: 1fr 1fr; grid-template-rows: 1.6fr 1fr; height: 520px; }
+	.p2-mosaique__3 { grid-column: 1 / 3; grid-row: 1; }
+	.p2-mosaique__1 { grid-column: 1; grid-row: 2; translate: none; }
+	.p2-mosaique__4 { grid-column: 2; grid-row: 2; translate: none; }
+	.p2-mosaique__2, .p2-mosaique__5 { display: none; }
+}
+
+/* 2. Rendez-vous */
+.p2-rdv { padding-block: clamp(6rem, 11vw, 10rem) clamp(4rem, 8vw, 7rem); }
+.p2-rdv__tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.p2-rdv__etapes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--accent); }
+.p2-etape { padding: 2rem 2rem 2rem 0; }
+.p2-etape + .p2-etape { padding-left: 2rem; border-left: 1px solid var(--trait); }
+.p2-etape__n { font-family: var(--police-titre); font-style: italic; font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: 1.25rem !important; }
+.p2-etape p:last-child { color: var(--encre-douce); }
+.p2-rdv > .wp-block-buttons { margin-top: 1rem; }
+@media (max-width: 860px) { .p2-rdv__etapes { grid-template-columns: 1fr; } .p2-etape + .p2-etape { padding-left: 0; border-left: 0; border-top: 1px solid var(--trait); } }
+
+/* 3. Nouveaux patients */
+.p2-np { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+.p2-np__texte p { margin-block: 1.75rem 2.25rem; color: var(--encre-douce); font-size: 1.08rem; max-width: 58ch; }
+.p2-np__photo { position: relative; aspect-ratio: 4 / 5; }
+.p2-np__photo::before { content: ""; position: absolute; inset: 1.5rem -1.5rem -1.5rem 1.5rem; border: 1px solid var(--accent); border-radius: 2px; z-index: -1; }
+.p2-np__photo img { border-radius: 2px; }
+@media (max-width: 860px) { .p2-np { grid-template-columns: 1fr; } .p2-np__photo { aspect-ratio: 16 / 11; margin-right: 1.5rem; } }
+
+/* 4. Prise en charge globale */
+.p2-global { background: var(--surface); border-block: 1px solid var(--trait); padding-block: clamp(4.5rem, 9vw, 8rem); margin-top: clamp(3rem, 6vw, 5rem) !important; }
+.p2-global__dedans { display: grid; justify-items: center; text-align: center; }
+.p2-global__txt { margin-block: 2rem 3rem; max-width: 70ch; font-size: 1.15rem; color: var(--encre-douce); }
+.p2-chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 2rem; justify-content: center; margin-bottom: 3rem !important; }
+.p2-chiffres li { display: grid; justify-items: center; gap: .4rem; }
+.p2-chiffres .chiffre__n { font-family: var(--police-titre); font-size: clamp(4rem, 8vw, 6.5rem); font-weight: 500; line-height: .9; color: var(--accent); }
+.p2-chiffres span { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; }
+@media (max-width: 620px) { .p2-chiffres { grid-template-columns: 1fr; } }
+
+/* 5. Soins : tuiles photographiques */
+.p2-soins { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.p2-soins__tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.p2-tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.p2-tuile { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; border-radius: 4px; background: var(--surface-2); isolation: isolate; }
+.p2-tuile__photo { position: absolute; inset: 0; z-index: -2; }
+.p2-tuile__photo img { transition: scale 1.2s var(--sortie), filter .6s; filter: saturate(.75) brightness(.9); }
+.p2-tuile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(13, 20, 24, .95) 8%, rgba(13, 20, 24, .45) 48%, rgba(13, 20, 24, .05)); }
+.p2-tuile__texte { position: absolute; inset: auto 0 0; padding: 1.75rem; }
+.p2-tuile h3 { font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 500; line-height: 1.05; }
+.p2-tuile h3 a { text-decoration: none; }
+.p2-tuile h3 a::after { content: ""; position: absolute; inset: 0; }
+.p2-tuile p { margin-top: .6rem; font-size: .95rem; color: #CFCBC2; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--sortie), opacity .4s; }
+.p2-tuile:hover img, .p2-tuile:focus-within img { scale: 1.06; filter: saturate(.9) brightness(.95); }
+.p2-tuile:hover p, .p2-tuile:focus-within p { max-height: 8em; opacity: 1; }
+@media (hover: none) { .p2-tuile p { max-height: none; opacity: 1; } }
+@media (max-width: 900px) { .p2-tuiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .p2-tuiles { grid-template-columns: 1fr; } .p2-tuile { aspect-ratio: 4 / 3; } }
+
+/* 6. Équipe */
+.p2-equipe { padding-block: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--trait); }
+.p2-equipe__tete { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem 5rem; align-items: end; margin-bottom: 3rem; }
+.p2-equipe__tete p { color: var(--encre-douce); font-size: 1.08rem; max-width: 60ch; }
+.p2-portraits { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.p2-portrait { display: grid; place-items: center; aspect-ratio: 3 / 4; border-radius: 4px; background: radial-gradient(120% 90% at 50% 10%, #22323B, var(--surface)); border: 1px solid var(--trait); }
+.p2-portrait span { font-family: var(--police-titre); font-size: clamp(2rem, 3.4vw, 3rem); color: var(--accent); font-style: italic; }
+.p2-portrait__nom { display: block; margin-top: .9rem; font-family: var(--police-titre); font-size: 1.25rem; font-weight: 600; }
+.p2-portrait__role { display: block; font-size: .8rem; color: var(--encre-douce); letter-spacing: .06em; }
+.p2-equipe__pied { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+.p2-note { font-size: .85rem; color: var(--encre-douce); }
+@media (max-width: 900px) { .p2-equipe__tete { grid-template-columns: 1fr; } .p2-portraits { grid-template-columns: repeat(3, 1fr); } }
+
+/* 7. Équipements : frise */
+.p2-equip { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.p2-equip__tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.p2-equip__tete h2 { max-width: 16ch; }
+.p2-frise { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; opacity: 1 !important; translate: none !important; }
+.p2-frise::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--accent); transform-origin: left; scale: 1 1; transition: scale 1.6s var(--sortie); }
+.js .p2-frise:not(.est-visible)::before { scale: 0 1; }
+.p2-pas { padding: 2.25rem 2rem 0 0; position: relative; }
+.p2-pas::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.p2-pas .ico { color: var(--accent); }
+.p2-pas__n { margin-top: 1.5rem !important; font-size: .75rem; letter-spacing: .2em; color: var(--encre-douce); }
+.p2-pas h3 { font-size: 1.7rem; font-weight: 500; margin-block: .35rem .75rem; }
+.p2-pas p:last-child { color: var(--encre-douce); }
+.js .p2-frise .p2-pas { opacity: 0; translate: 0 18px; transition: opacity .8s var(--sortie), translate .8s var(--sortie); }
+.js .p2-frise.est-visible .p2-pas { opacity: 1; translate: 0 0; }
+.js .p2-frise.est-visible .p2-pas:nth-child(2) { transition-delay: .25s; }
+.js .p2-frise.est-visible .p2-pas:nth-child(3) { transition-delay: .5s; }
+.js .p2-frise.est-visible .p2-pas:nth-child(4) { transition-delay: .75s; }
+@media (max-width: 900px) { .p2-frise { grid-template-columns: 1fr 1fr; gap: 2.5rem 0; } }
+@media (max-width: 560px) { .p2-frise { grid-template-columns: 1fr; } }
+
+/* 8. Infos */
+.p2-infos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--trait); }
+.p2 .infos__liste { margin-block: 2rem; display: grid; }
+.p2 .infos__liste li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-block: .9rem; border-bottom: 1px solid var(--trait); }
+.p2 .infos__label { color: var(--accent); text-transform: uppercase; font-size: .75rem; letter-spacing: .14em; padding-top: .2rem; }
+.p2-carte { min-height: 440px; border-radius: 4px; overflow: hidden; border: 1px solid var(--trait); background: var(--surface); }
+.p2-carte iframe { filter: invert(.92) hue-rotate(180deg) grayscale(.6) contrast(.9); }
+@media (max-width: 860px) { .p2-infos { grid-template-columns: 1fr; } .p2 .infos__liste li { grid-template-columns: 1fr; gap: .2rem; } }
+
+/* 9. Questions */
+.p2-faq { max-width: 880px; padding-block: clamp(4rem, 8vw, 7rem); }
+.p2-faq h2 { text-align: center; margin-bottom: 2.5rem; }
+.p2-faq .wp-block-details summary { font-family: var(--police-titre); font-size: 1.45rem; font-weight: 600; }
+.p2-faq .wp-block-details summary::after { color: var(--accent); }
+.p2-faq .wp-block-details:first-child { border-top: 1px solid var(--trait); }
+
+/* 10. Fin de page */
+.p2-fin { position: relative; isolation: isolate; min-height: 560px; display: grid; place-items: center; text-align: center; padding: 5rem var(--marge); }
+.p2-fin__fond { position: absolute; inset: 0; z-index: -2; }
+.p2-fin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(13, 20, 24, .82), rgba(13, 20, 24, .9)); }
+.p2-fin__texte { max-width: 760px; display: grid; justify-items: center; gap: 1.5rem; }
+.p2-fin h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+.p2-fin p { color: #D3CEC4; }
+.p2-fin .wp-block-buttons { justify-content: center; margin-top: .75rem; }
+
+/* Pied */
+.p2 .pied { background: #081014; color: #CFC9BE; border-top: 1px solid var(--trait); }
+.p2 .pied__titre { color: var(--accent); }
+.p2 .pied__logo svg { height: 54px; }
