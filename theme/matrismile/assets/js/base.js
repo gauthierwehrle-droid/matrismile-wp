@@ -101,8 +101,8 @@
 	document.querySelectorAll('.parcours').forEach(function (conteneur) {
 		var etapes = conteneur.querySelectorAll('.parcours__etape');
 		if (!etapes.length) { return; }
-		var interactif = conteneur.classList.contains('p4-equip');
-		var jauges = conteneur.querySelector('.p4-equip__compteur');
+		var interactif = conteneur.classList.contains('p4-equip') || conteneur.classList.contains('parcours--interactif');
+		var jauges = conteneur.querySelector('.p4-equip__compteur, .parcours__jauges');
 		var actif = 1, minuteur = null, survol = false, visible = false;
 		if (jauges) { etapes.forEach(function () { jauges.appendChild(document.createElement('i')); }); }
 		function activer(n) {

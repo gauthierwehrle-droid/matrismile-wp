@@ -230,11 +230,14 @@ def proposition_2():
     ], "p2-equipe dedans", "section", "6. L'équipe"))
 
     icos = ["camera", "ecran", "usinage", "pose"]
-    pas = [groupe([brut(icone(icos[i], "ico", 30)), p(f"0{i + 1}", "p2-pas__n"), h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p2-pas") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
+    pas = [groupe([brut(f'<span class="p2-pas__ico">{icone(icos[i], "ico", 22)}</span>'), groupe([p(f"0{i + 1}", "p2-pas__n"), h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p2-pas__texte")], "p2-pas parcours__etape") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
+    vues = [("scan", "Empreinte optique affichée sur une tablette"), ("ecran", "Un praticien présente une modélisation à l'écran"), ("prothese", "Une pièce prothétique réalisée sur mesure"), ("levres", "Un sourire après la pose")]
     m.append(groupe([
-        groupe([h(escape(C.EQUIP_H2)), lien_fleche(*C.EQUIP_BTN)], "p2-equip__tete"),
-        groupe(pas, "p2-frise apparition"),
-    ], "p2-equip dedans", "section", "7. Équipements, de l'empreinte à la pose"))
+        groupe([h(escape(C.EQUIP_H2)),
+                brut('<div class="p2-equip__photo">' + "".join(f'<img src="{ph(C.PH[k], 900)}" alt="{escape(a)}" data-vignette="{i + 1}" loading="lazy">' for i, (k, a) in enumerate(vues)) + '<span class="parcours__jauges" aria-hidden="true"></span></div>'),
+                lien_fleche(*C.EQUIP_BTN)], "p2-equip__tete"),
+        groupe(pas, "p2-frise"),
+    ], "p2-equip parcours parcours--interactif dedans", "section", "7. Équipements, de l'empreinte à la pose"))
 
     m.append(groupe([
         groupe([h(insec(escape(C.INFOS_H2))), infos_liste(),

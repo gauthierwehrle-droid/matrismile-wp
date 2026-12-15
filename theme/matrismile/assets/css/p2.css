@@ -118,25 +118,29 @@
 @media (max-width: 900px) { .p2-equipe__tete { grid-template-columns: 1fr; } .p2-portraits { grid-template-columns: repeat(3, 1fr); } }
 
 /* 7. Équipements : frise */
-.p2-equip { padding-block: clamp(4.5rem, 9vw, 8rem); }
-.p2-equip__tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
-.p2-equip__tete h2 { max-width: 16ch; }
-.p2-frise { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; opacity: 1 !important; translate: none !important; }
-.p2-frise::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--accent); transform-origin: left; scale: 1 1; transition: scale 1.6s var(--sortie); }
-.js .p2-frise:not(.est-visible)::before { scale: 0 1; }
-.p2-pas { padding: 2.25rem 2rem 0 0; position: relative; }
-.p2-pas::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-.p2-pas .ico { color: var(--accent); }
-.p2-pas__n { margin-top: 1.5rem !important; font-size: .75rem; letter-spacing: .2em; color: var(--encre-douce); }
-.p2-pas h3 { font-size: 1.7rem; font-weight: 500; margin-block: .35rem .75rem; }
-.p2-pas p:last-child { color: var(--encre-douce); }
-.js .p2-frise .p2-pas { opacity: 0; translate: 0 18px; transition: opacity .8s var(--sortie), translate .8s var(--sortie); }
-.js .p2-frise.est-visible .p2-pas { opacity: 1; translate: 0 0; }
-.js .p2-frise.est-visible .p2-pas:nth-child(2) { transition-delay: .25s; }
-.js .p2-frise.est-visible .p2-pas:nth-child(3) { transition-delay: .5s; }
-.js .p2-frise.est-visible .p2-pas:nth-child(4) { transition-delay: .75s; }
-@media (max-width: 900px) { .p2-frise { grid-template-columns: 1fr 1fr; gap: 2.5rem 0; } }
-@media (max-width: 560px) { .p2-frise { grid-template-columns: 1fr; } }
+.p2-equip { padding-block: clamp(4.5rem, 9vw, 8rem); display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.p2-equip__tete h2 { max-width: 16ch; margin-bottom: 2rem; }
+.p2-equip__photo { position: relative; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: var(--surface-2); margin-bottom: 1.75rem; border: 1px solid var(--trait); }
+.p2-equip__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.05; filter: saturate(.85); transition: opacity .9s ease, scale 1.4s var(--sortie); }
+.p2-equip[data-actif="1"] [data-vignette="1"], .p2-equip[data-actif="2"] [data-vignette="2"], .p2-equip[data-actif="3"] [data-vignette="3"], .p2-equip[data-actif="4"] [data-vignette="4"], .p2-equip:not([data-actif]) [data-vignette="1"] { opacity: 1; scale: 1; }
+.p2-equip__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .45), transparent 40%); }
+.parcours__jauges { position: absolute; z-index: 1; left: 1.1rem; bottom: 1.1rem; display: flex; gap: 6px; }
+.parcours__jauges i { width: 30px; height: 2px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.parcours__jauges i.est-actif::after { content: ""; display: block; height: 100%; background: var(--accent); animation: p2-jauge 5s linear forwards; }
+.en-pause .parcours__jauges i.est-actif::after { animation: none; width: 100%; }
+@keyframes p2-jauge { from { width: 0; } to { width: 100%; } }
+.p2-frise { display: grid; gap: 1rem; position: relative; padding-left: 4.25rem; }
+.p2-frise::before { content: ""; position: absolute; left: 1.35rem; top: 2rem; bottom: 2rem; width: 1px; background: var(--trait); }
+.p2-pas { position: relative; display: block; padding: 1.5rem 1.75rem; border: 1px solid var(--trait); border-radius: 2px; background: var(--surface); cursor: pointer; transition: border-color .4s, background-color .4s, transform .5s var(--sortie), box-shadow .5s; outline-offset: 3px; }
+.p2-pas__ico { position: absolute; left: -4.25rem; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--trait); background: var(--fond); color: var(--encre-douce); transition: background-color .4s, color .4s, border-color .4s; }
+.p2-pas__n { font-size: .72rem; letter-spacing: .22em; color: var(--accent); margin-bottom: .35rem !important; }
+.p2-pas h3 { font-size: 1.55rem; font-weight: 500; line-height: 1.15; }
+.p2-pas__texte > p:last-child { color: var(--encre-douce); font-size: .98rem; margin-top: .5rem; opacity: .7; transition: opacity .4s; }
+.p2-pas:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.p2-pas.est-active { border-color: var(--accent); background: var(--surface-2); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .8); }
+.p2-pas.est-active .p2-pas__texte > p:last-child { opacity: 1; }
+.p2-pas.est-active .p2-pas__ico { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+@media (max-width: 900px) { .p2-equip { grid-template-columns: 1fr; } .p2-frise { padding-left: 3.5rem; } .p2-pas__ico { left: -3.5rem; } .p2-frise::before { left: 1.35rem; } }
 
 /* 8. Infos */
 .p2-infos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--trait); }
