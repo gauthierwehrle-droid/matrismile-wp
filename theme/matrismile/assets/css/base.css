@@ -112,7 +112,7 @@ mark.a-confirmer { background: #fff2a6; color: #1b1b1b; padding: 0 .25em; border
 .pied__dedans { width: min(100% - 2 * var(--marge), var(--largeur)); margin-inline: auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; padding-block: 4.5rem 3rem; }
 .pied__logo svg { height: 42px; width: auto; }
 .pied__col--marque p { margin-top: 1.25rem; max-width: 30ch; }
-.pied__titre { font-family: var(--police-texte); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; }
+.mx .pied__titre { font-family: var(--police-texte); font-size: .8rem; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; }
 .pied ul { list-style: none; display: grid; gap: .4rem; }
 .pied a { text-decoration: none; }
 .pied a:hover { text-decoration: underline; }

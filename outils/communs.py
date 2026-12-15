@@ -92,7 +92,7 @@ def pied(logo_clair, colonnes_extra=""):
         f'<li><a href="/nouveaux-patients/#honoraires">Honoraires</a></li><li><a href="/contact/">Contact</a></li></ul></div>'
         f'{colonnes_extra}</div>'
         f'<div class="pied__bas"><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Politique de confidentialité</a>'
-        f'<span>© Matrismile 2027</span></div></div>'
+        f'<span>© Cabinet dentaire Matrismile</span></div></div>'
     )
 
 
