@@ -95,13 +95,13 @@ DENT = ("M12 5.2C10.8 4.3 9.6 3.6 7.8 3.6C5.2 3.6 3.8 5.6 4 8.2C4.2 10.6 5.2 11.
         "C17.6 18.4 17.8 15.8 18.3 13.8C18.8 11.8 19.8 10.6 20 8.2C20.2 5.6 18.8 3.6 16.2 3.6C14.4 3.6 13.2 4.3 12 5.2Z")
 
 
-def marque3(sarcelle="#0E5C5A", corail="#E2735A", creme="#FFF8F2"):
+def marque3(sarcelle="#1D4E89", corail="#4F9BF0", creme="#FFFFFF"):
     return (f'<rect width="48" height="48" rx="13" fill="{sarcelle}"/>'
             f'<g transform="translate(6 5) scale(1.5)"><path d="{DENT}" fill="{creme}"/>'
             f'<path d="M8.2 9.6Q12 12.6 15.8 9.6" fill="none" stroke="{corail}" stroke-width="1.5" stroke-linecap="round"/></g>')
 
 
-def logo3(encre="#13201F", **kw):
+def logo3(encre="#0F1B2D", **kw):
     mot, w = texte("matrismile", "bricolage-grotesque-latin-700-normal.woff2", 34, 60, 35, espacement=-0.6)
     return _svg(f"0 0 {62 + w:.0f} 48", marque3(**kw) + f'<path d="{mot}" fill="{encre}"/>', "Matrismile")
 
@@ -136,6 +136,6 @@ def icone4():
 LOGOS = {
     1: (logo1, icone1, {"clair": lambda: logo1("#F3EFE8", "#B9CBC6")}),
     2: (logo2, icone2, {"clair": lambda: logo2()}),
-    3: (logo3, icone3, {"clair": lambda: logo3("#FFF8F2")}),
+    3: (logo3, icone3, {"clair": lambda: logo3("#F5F9FD", sarcelle="#2A6FD6")}),
     4: (logo4, icone4, {"clair": lambda: logo4("#FBF6EF", "#E7C9A9", marque=marque4("#6E3423", "#E7C9A9"))}),
 }

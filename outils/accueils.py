@@ -297,7 +297,7 @@ def proposition_3():
         groupe(cartes, "p3-cartes"),
     ], "p3-soins dedans", "section", "5. Nos soins"))
 
-    teintes = ["#F6D9CE", "#CFE3DF", "#F3E6CC", "#DCE6EF", "#E9D9E4", "#D8E8D2"]
+    teintes = ["#DCE8F7", "#E8EFF7", "#D3E3F5", "#E4ECF6", "#D9E4F2", "#D7E9F5"]
     def bande(cache=False):
         items = "".join(f'<li style="--teinte:{teintes[i]}"><span class="p3-visage">{initiales(n)}</span><span>{escape(n)}</span></li>' for i, n in enumerate(C.PRATICIENS))
         return f'<ul class="p3-defile__liste"{" aria-hidden=\"true\"" if cache else ""}>{items}</ul>'
