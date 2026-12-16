@@ -255,3 +255,14 @@ html:has(.p6) { overflow-x: clip; }
 .p6-global__fond img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .p6-global__fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 31, 60, .92) 0%, rgba(10, 31, 60, .78) 50%, rgba(10, 31, 60, .62) 100%); }
 .p6-global__dedans { z-index: 2; }
+
+/* Très grand écran : barre de navigation plus large, logo plus à gauche,
+   texte du héros calé sur le bord gauche du logo */
+.p6 { --p6-g: clamp(1.25rem, 4vw, 5rem); --p6-cadre: 1800px; }
+.p6 .entete__barre, .p6 .barre-infos__dedans, .p6-ouverture__texte.dedans { width: min(100% - 2 * var(--p6-g), var(--p6-cadre)); }
+.p6-diapo__nav { right: max(var(--p6-g), calc(50% - var(--p6-cadre) / 2)); }
+@media (min-width: 1400px) {
+	.p6 .entete__barre { gap: 2.5rem; }
+	.p6 .menu__liste { gap: .9rem; }
+	.p6 .entete__actions { gap: 1.5rem; }
+}
