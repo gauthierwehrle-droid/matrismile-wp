@@ -567,10 +567,12 @@ def proposition_6():
         brut(f'<div class="p6-soins__corps" data-soins-photos><div class="p6-soins__photo">{photos}</div><ul class="p6-soins__liste">{soins}</ul></div>'),
     ], "p6-soins dedans", "section", "4. Nos soins"))
 
-    m.append(groupe([groupe([
-        groupe([p("Le cabinet", "p6-surtitre"), h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p6-chiffres")], "p6-global__texte"),
-        image(ph(C.PH["fauteuil_blanc"], 1100), "Une salle de soins du cabinet", "p6-global__photo"),
-    ], "p6-global__dedans dedans")], "p6-global", "section", "5. Une prise en charge globale"))
+    m.append(groupe([
+        image(ph(C.PH["fauteuil_blanc"], 2000), "", "p6-global__fond"),
+        groupe([
+            groupe([p("Le cabinet", "p6-surtitre"), h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT))], "p6-global__texte"),
+            liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p6-chiffres"),
+        ], "p6-global__dedans dedans")], "p6-global", "section", "5. Une prise en charge globale"))
 
     imgs = ["scan", "ecran", "prothese", "levres"]
     pas = [groupe([p(f"0{i + 1}", "p6-pas__n"), groupe([h(escape(t), 3), p(escape(d[0].upper() + d[1:]))], "p6-pas__texte")], "p6-pas parcours__etape") for i, (t, d) in enumerate(C.EQUIP_ETAPES)]
