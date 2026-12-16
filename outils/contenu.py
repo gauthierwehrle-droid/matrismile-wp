@@ -50,7 +50,7 @@ NP_TXT = ("Vous venez de vous installer à La Réunion, votre chirurgien-dentist
           "et prend le temps de vous expliquer, le cas échéant, les soins envisagés.")
 NP_BTN = ("Préparer mon premier rendez-vous", "/nouveaux-patients/")
 
-GLOBAL_H2 = "Une prise en charge globale, au sein d'un même cabinet"
+GLOBAL_H2 = "Une équipe dentaire à votre écoute à Saint-Denis, La Réunion (974)"
 GLOBAL_TXT = ("Au cabinet Matrismile, votre traitement est pensé dans sa globalité : bilan complet, plan de traitement "
               "expliqué, soins réalisés sur place et suivi dans la durée. Lorsque la situation le justifie, les praticiens "
               "se concertent afin de vous proposer un traitement adapté.")
