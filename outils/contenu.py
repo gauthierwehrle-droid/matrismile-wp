@@ -51,12 +51,9 @@ NP_TXT = ("Vous venez de vous installer à La Réunion, votre chirurgien-dentist
 NP_BTN = ("Préparer mon premier rendez-vous", "/nouveaux-patients/")
 
 GLOBAL_H2 = "Une équipe dentaire à votre écoute à Saint-Denis, La Réunion (974)"
-GLOBAL_TXT = ("Au sein du cabinet Matrismile, chirurgiens-dentistes, assistantes dentaires et secrétariat partagent un "
-              "même engagement : votre bien-être et la réussite de vos soins. Nos chirurgiens-dentistes "
-              "assurent l'ensemble de vos soins à Saint-Denis, du contrôle annuel aux "
-              "traitements les plus complets : soins esthétiques, prothèses, implants, soins des gencives et traitements "
-              "de canal. Chacun prend le temps de vous expliquer les solutions envisagées, afin de vous offrir une prise "
-              "en charge rassurante, professionnelle et personnalisée.")
+GLOBAL_TXT = ("Au cabinet Matrismile, votre traitement est pensé dans sa globalité : bilan complet, plan de traitement "
+              "expliqué, soins réalisés sur place et suivi dans la durée. Lorsque la situation le justifie, les praticiens "
+              "se concertent afin de vous proposer un traitement adapté.")
 CHIFFRES = [("6", "chirurgiens-dentistes"), ("6", "domaines de soins"), ("1", "adresse en centre-ville")]
 GLOBAL_BTN = ("Découvrir l'équipe", "/equipe/")
 
@@ -72,8 +69,10 @@ SOINS = [
 SOINS_BTN = ("Voir tous les soins", "/soins/")
 
 EQUIPE_H2 = "L'équipe"
-EQUIPE_TXT = ("Chirurgiens-dentistes, assistantes dentaires et secrétariat : une vingtaine de personnes œuvrent chaque "
-              "jour pour vous accueillir avec attention et vous accompagner tout au long de vos soins.")
+EQUIPE_TXT = ("Au sein du cabinet Matrismile, chirurgiens-dentistes, assistantes dentaires et secrétariat partagent un "
+              "même engagement : la qualité de vos soins et de votre accueil. Nos chirurgiens-dentistes assurent l'ensemble "
+              "de vos soins à Saint-Denis et prennent le temps de vous expliquer les solutions envisagées, pour une prise "
+              "en charge claire et personnalisée.")
 PRATICIENS = ["Dr Trivero", "Dr Arnaud Manil", "Dr Bouabbas", "Dr de Fays", "Dr Lamloumi", "Dr Arcade"]
 EQUIPE_BTN = ("Découvrir l'équipe", "/equipe/")
 
@@ -100,9 +99,10 @@ FAQ = [
     ("Le cabinet accueille-t-il de nouveaux patients ?",
      "Oui. Vous pouvez joindre le secrétariat au 02 62 20 31 38 ou lui écrire à secretariat@matrismile.re afin de convenir d'un premier rendez-vous."),
     ("Que faire si je ne parviens pas à joindre le cabinet ?",
-     "Adressez un e-mail au secrétariat en indiquant vos coordonnées et vos disponibilités : nous vous recontactons dans les 24 heures ouvrées."),
+     "Vous pouvez adresser un e-mail au secrétariat en indiquant vos coordonnées et vos disponibilités : nous vous recontactons dans les 24 heures ouvrées."),
     ("J'ai mal aux dents : pouvez-vous me recevoir rapidement ?",
-     "Contactez le cabinet dès l'ouverture en précisant qu'il s'agit d'une douleur. En dehors des horaires, le 15 vous orientera."),
+     "Nous vous invitons à contacter le cabinet dès l'ouverture, en précisant qu'il s'agit d'une douleur. "
+     "En dehors des horaires, le 15 vous orientera vers le chirurgien-dentiste de garde."),
     ("Quels sont les tarifs pratiqués ?",
      "Les honoraires des actes les plus courants, la situation conventionnelle des praticiens et les modalités de remboursement sont présentés sur la page Nouveaux patients, rubrique <a href=\"/nouveaux-patients/#honoraires\">« Honoraires et remboursements »</a>. Un devis détaillé vous est par ailleurs remis avant tout traitement prothétique ou implantaire."),
     ("Où stationner pour venir au cabinet ?",
