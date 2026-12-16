@@ -30,7 +30,7 @@ MENU = [
     ("Contact", "/contact/", []),
 ]
 
-HERO_H1 = "Cabinet dentaire Matrismile, au cœur de Saint-Denis de La Réunion"
+HERO_H1 = "Cabinet dentaire Matrismile à Saint-Denis, La Réunion (974)"
 HERO_TXT = ("Six chirurgiens-dentistes exercent ensemble rue Félix Guyon et vous accompagnent à chaque étape de votre "
             "santé bucco-dentaire, du suivi régulier aux traitements les plus complets : esthétique, prothèses, "
             "implants, soins des gencives et traitements de canal.")
@@ -50,7 +50,7 @@ NP_TXT = ("Vous venez de vous installer à La Réunion, votre chirurgien-dentist
           "et prend le temps de vous expliquer, le cas échéant, les soins envisagés.")
 NP_BTN = ("Préparer mon premier rendez-vous", "/nouveaux-patients/")
 
-GLOBAL_H2 = "Une équipe dentaire à votre écoute, au cœur de Saint-Denis"
+GLOBAL_H2 = "Une équipe dentaire à votre écoute à Saint-Denis, La Réunion (974)"
 GLOBAL_TXT = ("Au sein du cabinet Matrismile, chirurgiens-dentistes, assistantes dentaires et secrétariat partagent un "
               "même engagement : votre bien-être et la réussite de vos soins. Nos chirurgiens-dentistes, attachés à une "
               "formation continue régulière, assurent l'ensemble de vos soins à Saint-Denis, du contrôle annuel aux "
@@ -116,7 +116,7 @@ FIN_TXT = ("Le secrétariat vous répond au 02 62 20 31 38. Si la ligne est occu
 
 BANDEAU = ("Le cabinet sera fermé du 25 décembre au 1er janvier inclus. En cas d'urgence durant cette période, "
            "le 15 vous orientera vers le chirurgien-dentiste de garde.")
-SIGNATURE = "Cabinet de chirurgiens-dentistes au cœur de Saint-Denis, La Réunion."
+SIGNATURE = "Cabinet de chirurgiens-dentistes à Saint-Denis, La Réunion (974)."
 
 # Photos d'illustration (Unsplash, licence libre) à remplacer par celles du cabinet.
 def photo(ident, w=1600, h=None):
