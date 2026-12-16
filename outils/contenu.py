@@ -31,9 +31,9 @@ MENU = [
 ]
 
 HERO_H1 = "Cabinet dentaire Matrismile à Saint-Denis, La Réunion (974)"
-HERO_TXT = ("Six chirurgiens-dentistes exercent ensemble rue Félix Guyon et vous accompagnent à chaque étape de votre "
-            "santé bucco-dentaire, du suivi régulier aux traitements les plus complets : esthétique, prothèses, "
-            "implants, soins des gencives et traitements de canal.")
+HERO_TXT = ("Le cabinet Matrismile vous accueille rue Félix Guyon, à Saint-Denis, pour l'ensemble de vos soins dentaires, "
+            "du suivi régulier aux traitements les plus complets : esthétique, prothèses, implants, soins des gencives "
+            "et traitements de canal.")
 PASTILLE = "Nouveaux patients accueillis"
 
 RDV_H2 = "Prendre rendez-vous"
