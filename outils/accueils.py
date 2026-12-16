@@ -618,11 +618,8 @@ def proposition_6():
 
 
 PROPOSITIONS = {
-    1: {"nom": "Sobre minéral", "page": proposition_1, "bandeau": True, "barre_infos": False},
     2: {"nom": "Nuit", "page": proposition_2, "bandeau": True, "barre_infos": False},
     3: {"nom": "Lagon moderne", "page": proposition_3, "bandeau": True, "barre_infos": False},
-    4: {"nom": "Complet et interactif", "page": proposition_4, "bandeau": False, "barre_infos": True},
-    5: {"nom": "Clarté", "page": proposition_5, "bandeau": False, "barre_infos": False},
     6: {"nom": "Prestige", "page": proposition_6, "bandeau": False, "barre_infos": True},
     7: {"nom": "Nuit, variante bleu glacier", "page": proposition_2, "bandeau": True, "barre_infos": False, "base": 2},
 }
