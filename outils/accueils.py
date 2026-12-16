@@ -200,7 +200,6 @@ def proposition_2():
             p(C.PASTILLE, "pastille"),
             h1_avec_accent(),
             p(escape(C.HERO_TXT), "chapo"),
-            boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
         ], "p2-ouverture__texte"),
         brut(f'<div class="p2-ouverture__fond" aria-hidden="true"><img src="{ph(C.PH["soin"], 2000)}" alt=""></div>'),
         brut(f'<div class="p2-mosaique" data-apparition>{imgs}</div>'),
@@ -278,7 +277,6 @@ def proposition_3():
             p(f'<span class="pastille__point"></span>{C.PASTILLE}', "pastille"),
             h1_avec_accent(),
             p(escape(C.HERO_TXT), "chapo"),
-            boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
         ], "p3-ouverture__texte"),
     ], "p3-ouverture", "section", "1. Ouverture"))
 
@@ -540,10 +538,6 @@ def proposition_6():
             p("Cabinet de chirurgiens-dentistes · Saint-Denis, La Réunion", "p6-surtitre"),
             h(insec('Cabinet dentaire Matrismile <em>à Saint-Denis, La Réunion (974)</em>'), 1),
             p(escape(C.HERO_TXT), "chapo"),
-            groupe([
-                boutons([("Prendre rendez-vous", "/nouveaux-patients/", None)]),
-                brut(f'<a class="p6-appel" href="{C.TEL_URL}"><span class="p6-appel__ico">{icone("tel", "ico", 20)}</span><span><small>Le secrétariat vous répond</small><strong>{C.TEL}</strong></span></a>'),
-            ], "p6-actions"),
         ], "p6-ouverture__texte dedans"),
     ], "p6-ouverture", "section", "1. Ouverture"))
 
