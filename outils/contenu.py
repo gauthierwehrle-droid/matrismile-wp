@@ -75,7 +75,7 @@ EQUIPE_H2 = "L'équipe"
 EQUIPE_TXT = ("Chirurgiens-dentistes, assistantes dentaires et secrétariat : une vingtaine de personnes œuvrent chaque "
               "jour pour vous accueillir avec attention et vous accompagner tout au long de vos soins.")
 PRATICIENS = ["Dr Trivero", "Dr Arnaud Manil", "Dr Bouabbas", "Dr de Fays", "Dr Lamloumi", "Dr Arcade"]
-EQUIPE_BTN = ("Rencontrer l'équipe", "/equipe/")
+EQUIPE_BTN = ("Découvrir l'équipe", "/equipe/")
 
 EQUIP_H2 = "De l'empreinte à la pose, tout se fait au cabinet"
 EQUIP_ETAPES = [
