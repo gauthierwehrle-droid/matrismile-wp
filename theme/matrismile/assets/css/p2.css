@@ -203,3 +203,7 @@ html:has(.p2) { overflow-x: clip; }
 .p2 .equipe-une__role { font-weight: 500; letter-spacing: .22em; font-size: .72rem; }
 .p2 .equipe-une__photo { filter: saturate(.85); }
 .p2 .equipe-une .lien-fleche { color: var(--accent); }
+
+.p2-global__photo { width: 100%; margin: 0 0 3.5rem !important; overflow: hidden; border-radius: var(--rayon); }
+.p2-global__photo img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center; display: block; }
+@media (max-width: 620px) { .p2-global__photo img { aspect-ratio: 4 / 3; } }

@@ -222,8 +222,8 @@ def proposition_2():
     m.append(groupe([groupe([
         h(escape(C.GLOBAL_H2)),
         p(escape(C.GLOBAL_TXT), "p2-global__txt"),
+        image(ph(C.PH["cabinet"], 1800), "Une salle de soins du cabinet", "p2-global__photo"),
         liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p2-chiffres"),
-        boutons([(C.GLOBAL_BTN[0], C.GLOBAL_BTN[1], "is-style-outline")]),
     ], "p2-global__dedans dedans")], "p2-global", "section", "4. Une prise en charge globale"))
 
     tuiles_ph = {"esthetique": "sourire", "prothese-fixe": "prothese", "prothese-amovible": "examen", "implant": "implant", "gencive": "miroir", "canal": "radio"}
@@ -296,8 +296,8 @@ def proposition_3():
     ], "p3-np dedans", "section", "3. Nouveaux patients"))
 
     m.append(groupe([groupe([
-        groupe([h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), boutons([(C.GLOBAL_BTN[0], C.GLOBAL_BTN[1], None)])], "p3-global__texte"),
-        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p3-chiffres"),
+        groupe([h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p3-chiffres")], "p3-global__texte"),
+        image(ph(C.PH["fauteuil_blanc"], 1100), "Une salle de soins du cabinet", "p3-global__photo"),
     ], "p3-global__dedans dedans")], "p3-global", "section", "4. Une prise en charge globale"))
 
     cartes = []
@@ -569,8 +569,8 @@ def proposition_6():
     ], "p6-soins dedans", "section", "4. Nos soins"))
 
     m.append(groupe([groupe([
-        groupe([p("Le cabinet", "p6-surtitre"), h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), lien_fleche(*C.GLOBAL_BTN)], "p6-global__texte"),
-        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p6-chiffres"),
+        groupe([p("Le cabinet", "p6-surtitre"), h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p6-chiffres")], "p6-global__texte"),
+        image(ph(C.PH["fauteuil_blanc"], 1100), "Une salle de soins du cabinet", "p6-global__photo"),
     ], "p6-global__dedans dedans")], "p6-global", "section", "5. Une prise en charge globale"))
 
     imgs = ["scan", "ecran", "prothese", "levres"]
