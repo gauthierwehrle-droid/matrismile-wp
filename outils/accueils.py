@@ -298,10 +298,12 @@ def proposition_3():
         groupe([h(insec(escape(C.NP_H2))), p(escape(C.NP_TXT)), boutons([(C.NP_BTN[0], C.NP_BTN[1], None)])], "p3-np__texte"),
     ], "p3-np dedans", "section", "3. Nouveaux patients"))
 
-    m.append(groupe([groupe([
-        groupe([h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT)), liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p3-chiffres")], "p3-global__texte"),
-        image(ph(C.PH["fauteuil_blanc"], 1100), "Une salle de soins du cabinet", "p3-global__photo"),
-    ], "p3-global__dedans dedans")], "p3-global", "section", "4. Une prise en charge globale"))
+    m.append(groupe([
+        image(ph(C.PH["cabinet"], 2000), "", "p3-global__fond"),
+        groupe([
+            groupe([h(escape(C.GLOBAL_H2)), p(escape(C.GLOBAL_TXT))], "p3-global__texte"),
+            liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p3-chiffres"),
+        ], "p3-global__dedans dedans")], "p3-global", "section", "4. Une prise en charge globale"))
 
     cartes = []
     for nom, desc, url, ico in C.SOINS:
