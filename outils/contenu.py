@@ -52,8 +52,8 @@ NP_BTN = ("Préparer mon premier rendez-vous", "/nouveaux-patients/")
 
 GLOBAL_H2 = "Une équipe dentaire à votre écoute à Saint-Denis, La Réunion (974)"
 GLOBAL_TXT = ("Au sein du cabinet Matrismile, chirurgiens-dentistes, assistantes dentaires et secrétariat partagent un "
-              "même engagement : votre bien-être et la réussite de vos soins. Nos chirurgiens-dentistes, attachés à une "
-              "formation continue régulière, assurent l'ensemble de vos soins à Saint-Denis, du contrôle annuel aux "
+              "même engagement : votre bien-être et la réussite de vos soins. Nos chirurgiens-dentistes "
+              "assurent l'ensemble de vos soins à Saint-Denis, du contrôle annuel aux "
               "traitements les plus complets : soins esthétiques, prothèses, implants, soins des gencives et traitements "
               "de canal. Chacun prend le temps de vous expliquer les solutions envisagées, afin de vous offrir une prise "
               "en charge rassurante, professionnelle et personnalisée.")
