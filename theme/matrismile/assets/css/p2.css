@@ -184,14 +184,14 @@
 /* Ouverture : photo plein écran sous un dégradé sombre, de la gauche (opaque) vers la droite (photo devinée) */
 html:has(.p2) { overflow-x: clip; }
 .p2-ouverture { position: relative; isolation: isolate; }
-.p2-ouverture__fond { position: absolute; z-index: -1; top: calc(-1 * var(--entete-h)); left: calc(50% - 50vw); right: calc(50% - 50vw); height: calc(var(--entete-h) + clamp(620px, 78vh, 820px)); overflow: hidden; pointer-events: none; }
+.p2-ouverture__fond { position: absolute; z-index: -1; top: calc(-1 * var(--entete-h)); left: calc(50% - calc(50vw / var(--zoom))); right: calc(50% - calc(50vw / var(--zoom))); height: calc(var(--entete-h) + clamp(620px, calc(78vh / var(--zoom)), 820px)); overflow: hidden; pointer-events: none; }
 .p2-ouverture__fond img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 35%; filter: saturate(.75) contrast(1.05); animation: p2-lent 24s ease-in-out infinite alternate; }
 .p2-ouverture__fond::after { content: ""; position: absolute; inset: 0; background:
 	linear-gradient(90deg, var(--fond) 0%, rgba(13, 20, 24, .96) 30%, rgba(13, 20, 24, .78) 55%, rgba(13, 20, 24, .55) 100%),
 	linear-gradient(0deg, var(--fond) 0%, rgba(13, 20, 24, 0) 35%),
 	linear-gradient(180deg, rgba(13, 20, 24, .7) 0%, rgba(13, 20, 24, 0) 25%); }
 @keyframes p2-lent { from { scale: 1.02; } to { scale: 1.1; translate: -1.5% 0; } }
-.p2-ouverture__texte { width: min(100% - 2 * var(--marge), var(--largeur, 1240px)); text-align: left; justify-items: start; min-height: clamp(460px, 60vh, 600px); align-content: center; }
+.p2-ouverture__texte { width: min(100% - 2 * var(--marge), var(--largeur, 1240px)); text-align: left; justify-items: start; min-height: clamp(460px, calc(60vh / var(--zoom)), 600px); align-content: center; }
 .p2-ouverture__texte > * { max-width: 760px; }
 .p2-ouverture .wp-block-buttons { justify-content: flex-start; }
 .p2 .entete { background: transparent; }

@@ -7,7 +7,12 @@
 	--police-titre: system-ui, sans-serif; --police-texte: system-ui, sans-serif;
 	--rayon: 0px; --largeur: 1240px; --marge: clamp(1.25rem, 4vw, 3rem);
 	--entete-h: 84px; --sortie: cubic-bezier(.16, 1, .3, 1);
+	--zoom: 1;
 }
+
+/* Échelle : sur ordinateur, le rendu à 100 % correspond à l'ancien rendu à 80 % (demande du 16/12).
+   Les unités vw/vh de mise en page sont divisées par --zoom pour rester calées sur l'écran. */
+@media (min-width: 64em) { html { zoom: .8; --zoom: .8; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -136,7 +141,7 @@ mark.a-confirmer { background: #fff2a6; color: #1b1b1b; padding: 0 .25em; border
 .insecable { white-space: nowrap; }
 
 /* Pages intérieures (non maquettées à ce stade) */
-.page-simple { padding-block: clamp(3rem, 8vw, 6rem); min-height: 50vh; }
+.page-simple { padding-block: clamp(3rem, 8vw, 6rem); min-height: calc(50vh / var(--zoom)); }
 .page-simple h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; }
 .page-simple p { max-width: 65ch; color: var(--encre-douce); }
 

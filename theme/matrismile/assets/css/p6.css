@@ -40,7 +40,7 @@ html:has(.p6) { overflow-x: clip; }
 @media (max-width: 1020px) { .p6 .menu { background: #fff; } }
 
 /* 1. Ouverture : diaporama plein écran, voile blanc à gauche */
-.p6-ouverture { min-height: clamp(560px, 82vh, 820px); display: grid; align-items: center; isolation: isolate; padding-block: clamp(3rem, 6vw, 5rem) clamp(7rem, 12vw, 9rem); }
+.p6-ouverture { min-height: clamp(560px, calc(82vh / var(--zoom)), 820px); display: grid; align-items: center; isolation: isolate; padding-block: clamp(3rem, 6vw, 5rem) clamp(7rem, 12vw, 9rem); }
 .p6-diapo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--ciel); }
 .p6-diapo__vue { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; opacity: 0; scale: 1.08; transition: opacity 1.6s ease, scale 8s linear; }
 .p6-diapo__vue.est-active { opacity: 1; scale: 1; }
