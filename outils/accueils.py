@@ -111,7 +111,6 @@ def proposition_1():
     m.append(groupe([
         groupe([
             h(C.RDV_H2),
-            brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>'),
             boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, "is-style-outline")]),
         ], "p1-rdv__tete"),
         groupe(etapes, "p1-rdv__etapes"),
@@ -210,7 +209,7 @@ def proposition_2():
     chiffres_romains = ["I", "II", "III"]
     etapes = [groupe([p(chiffres_romains[i], "p2-etape__n"), p(escape(t))], "p2-etape") for i, t in enumerate(C.RDV_ETAPES)]
     m.append(groupe([
-        groupe([h(C.RDV_H2), brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>')], "p2-rdv__tete"),
+        groupe([h(C.RDV_H2)], "p2-rdv__tete"),
         groupe(etapes, "p2-rdv__etapes"),
         boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, "is-style-outline")]),
     ], "p2-rdv dedans", "section", "2. Prendre rendez-vous en 3 étapes"))
@@ -286,7 +285,7 @@ def proposition_3():
     icos = ["tel", "mail", "horloge"]
     etapes = [groupe([brut(f'<span class="p3-etape__ico">{icone(icos[i], "ico", 22)}</span>'), p(escape(t))], "p3-etape") for i, t in enumerate(C.RDV_ETAPES)]
     m.append(groupe([groupe([
-        groupe([h(C.RDV_H2), brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>'),
+        groupe([h(C.RDV_H2),
                 boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, None)])], "p3-rdv__tete"),
         groupe(etapes, "p3-rdv__etapes"),
     ], "p3-rdv__carte")], "p3-rdv dedans", "section", "2. Prendre rendez-vous en 3 étapes"))
@@ -364,8 +363,7 @@ def proposition_4():
 
     etapes = [groupe([p(str(i + 1), "p4-etape__n"), p(escape(t))], "p4-etape") for i, t in enumerate(C.RDV_ETAPES)]
     m.append(groupe([
-        groupe([h(C.RDV_H2), groupe([brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>'),
-                                     boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, None)])], "p4-rdv__actions")], "p4-rdv__tete"),
+        groupe([h(C.RDV_H2), groupe([boutons([("Écrire au secrétariat", C.MAIL_RDV_URL, None)])], "p4-rdv__actions")], "p4-rdv__tete"),
         groupe(etapes, "p4-rdv__etapes"),
     ], "p4-rdv dedans", "section", "2. Prendre rendez-vous en 3 étapes"))
 
@@ -511,8 +509,7 @@ def proposition_5():
     etapes = "".join(f'<li><span class="p5-etape__n">{i + 1}</span><p>{escape(t)}</p></li>' for i, t in enumerate(C.RDV_ETAPES))
     m.append(groupe([groupe([
         groupe([p("Rendez-vous", "p5-surtitre"), h(C.RDV_H2), p(escape(C.NP_TXT)),
-                groupe([boutons([(C.NP_BTN[0], C.NP_BTN[1], None)]),
-                        brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>')], "p5-rdv__actions")], "p5-rdv__texte"),
+                groupe([boutons([(C.NP_BTN[0], C.NP_BTN[1], None)])], "p5-rdv__actions")], "p5-rdv__texte"),
         brut(f'<ol class="p5-etapes apparition">{etapes}</ol>'),
     ], "p5-rdv__carte")], "p5-rdv dedans", "section", "6. Prendre rendez-vous et nouveaux patients"))
 
@@ -587,8 +584,7 @@ def proposition_6():
     m.append(groupe([groupe([
         groupe([p("Nouveaux patients", "p6-surtitre"), h(insec(escape(C.NP_H2))), p(escape(C.NP_TXT)),
                 boutons([(C.NP_BTN[0], C.NP_BTN[1], None), ("Écrire au secrétariat", C.MAIL_RDV_URL, "is-style-outline")])], "p6-rdv__texte"),
-        groupe([h(C.RDV_H2, 3), brut(f'<ol class="p6-etapes">{etapes}</ol>'),
-                brut(f'<button class="copier" type="button" data-copier="{C.MAIL}">{icone("copier", "ico", 18)}<span>Copier l’adresse e-mail</span></button>')], "p6-rdv__etapes"),
+        groupe([h(C.RDV_H2, 3), brut(f'<ol class="p6-etapes">{etapes}</ol>')], "p6-rdv__etapes"),
     ], "p6-rdv__dedans dedans")], "p6-rdv", "section", "7. Nouveaux patients et rendez-vous"))
 
     icones_infos = {"Adresse": "lieu", "Téléphone": "tel", "E-mail": "mail", "Horaires": "horloge", "Accès": "fleche"}
