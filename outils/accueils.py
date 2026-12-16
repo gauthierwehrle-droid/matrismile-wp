@@ -56,6 +56,16 @@ def carte_html(classe="carte"):
                 f'src="{C.CARTE_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>')
 
 
+def pied_infos_p2():
+    """Infos pratiques et plan, en haut du pied de page des propositions 2 et 7."""
+    lignes = "".join(f"<dt>{escape(l)}</dt><dd>{escape(v)}</dd>" for l, v in C.INFOS if l in ("Adresse", "Accès"))
+    return (f'<div class="pied__acces"><div class="pied__acces-texte"><h2>{escape(C.INFOS_H2)}</h2><dl>{lignes}</dl>'
+            f'<div class="pied__acces-boutons"><a class="btn btn--primaire" href="{C.ITINERAIRE}" target="_blank" rel="noopener">Itinéraire</a>'
+            f'<a class="btn btn--secondaire" href="{C.TEL_URL}">Appeler</a><a class="btn btn--secondaire" href="{C.MAIL_URL}">Écrire</a></div></div>'
+            f'<div class="pied__carte"><iframe title="Plan d\'accès au cabinet Matrismile, 23 rue Félix Guyon à Saint-Denis" '
+            f'src="{C.CARTE_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>')
+
+
 def btn_rdv_final():
     return boutons([("Appeler le cabinet", C.TEL_URL, None), ("Écrire au secrétariat", C.MAIL_URL, "is-style-outline"),
                     ("Nouveaux patients", "/nouveaux-patients/", "is-style-outline")])
@@ -218,12 +228,13 @@ def proposition_2():
         image(ph(C.PH["attente"], 1000), "L'espace d'accueil du cabinet", "p2-np__photo"),
     ], "p2-np dedans", "section", "3. Nouveaux patients"))
 
-    m.append(groupe([groupe([
-        h(escape(C.GLOBAL_H2)),
-        p(escape(C.GLOBAL_TXT), "p2-global__txt"),
-        image(ph(C.PH["cabinet"], 1800), "Une salle de soins du cabinet", "p2-global__photo"),
-        liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p2-chiffres"),
-    ], "p2-global__dedans dedans")], "p2-global", "section", "4. Une prise en charge globale"))
+    m.append(groupe([
+        image(ph(C.PH["cabinet"], 2000), "", "p2-global__fond"),
+        groupe([
+            h(escape(C.GLOBAL_H2)),
+            p(escape(C.GLOBAL_TXT), "p2-global__txt"),
+            liste([chiffre_html(n, l) for n, l in C.CHIFFRES], "p2-chiffres"),
+        ], "p2-global__dedans dedans")], "p2-global", "section", "4. Une prise en charge globale"))
 
     tuiles_ph = {"esthetique": "sourire", "prothese-fixe": "prothese", "prothese-amovible": "examen", "implant": "implant", "gencive": "miroir", "canal": "radio"}
     tuiles = []
@@ -248,12 +259,6 @@ def proposition_2():
                 lien_fleche(*C.EQUIP_BTN)], "p2-equip__tete"),
         groupe(pas, "p2-frise"),
     ], "p2-equip parcours parcours--interactif dedans", "section", "7. Équipements, de l'empreinte à la pose"))
-
-    m.append(groupe([
-        groupe([h(insec(escape(C.INFOS_H2))), infos_liste(),
-                boutons([("Itinéraire", C.ITINERAIRE, None), ("Appeler", C.TEL_URL, "is-style-outline"), ("Écrire", C.MAIL_URL, "is-style-outline")])], "p2-infos__texte"),
-        carte_html("p2-carte carte"),
-    ], "p2-infos dedans", "section", "8. Infos pratiques et accès"))
 
     m.append(groupe([h(C.FAQ_H2), groupe(faq_blocs(), "faq__liste")], "p2-faq faq dedans", "section", "9. Questions fréquentes"))
 
@@ -612,10 +617,10 @@ def proposition_6():
 
 
 PROPOSITIONS = {
-    2: {"nom": "Nuit", "page": proposition_2, "bandeau": True, "barre_infos": False},
+    2: {"nom": "Nuit", "page": proposition_2, "pied_haut": pied_infos_p2, "bandeau": True, "barre_infos": False},
     3: {"nom": "Lagon moderne", "page": proposition_3, "bandeau": True, "barre_infos": False},
     6: {"nom": "Prestige", "page": proposition_6, "bandeau": False, "barre_infos": True},
-    7: {"nom": "Nuit, variante bleu glacier", "page": proposition_2, "bandeau": True, "barre_infos": False, "base": 2},
+    7: {"nom": "Nuit, variante bleu glacier", "page": proposition_2, "pied_haut": pied_infos_p2, "bandeau": True, "barre_infos": False, "base": 2},
 }
 
 
@@ -631,7 +636,7 @@ def ecrire(n):
     # Le numéro de téléphone ne se coupe jamais en fin de ligne.
     tel = lambda t: t.replace(C.TEL, C.TEL.replace(" ", "\u00a0"))
     tete = tel(entete(logo(), cfg["bandeau"], cfg["barre_infos"]))
-    bas = tel(pied(var["clair"]()) + NOTE_PHOTOS)
+    bas = tel(pied(var["clair"](), haut=cfg.get("pied_haut", lambda: "")()) + NOTE_PHOTOS)
     (THEME / "parts").mkdir(exist_ok=True)
     (THEME / "parts" / f"header-{n}.html").write_text(brut(tete) + "\n", encoding="utf-8")
     (THEME / "parts" / f"footer-{n}.html").write_text(brut(bas) + "\n", encoding="utf-8")

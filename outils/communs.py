@@ -77,10 +77,10 @@ def entete(logo_svg, bandeau=True, barre_infos=False):
     )
 
 
-def pied(logo_clair, colonnes_extra=""):
+def pied(logo_clair, colonnes_extra="", haut=""):
     soins = "".join(f'<li><a href="{u}">{escape(n)}</a></li>' for n, _, u, _ in C.SOINS)
     return (
-        f'<div class="pied"><div class="pied__dedans">'
+        f'<div class="pied">{haut}<div class="pied__dedans">'
         f'<div class="pied__col pied__col--marque"><a href="/" class="pied__logo" aria-label="Matrismile, accueil">{logo_clair}</a>'
         f'<p>{escape(C.SIGNATURE)}</p></div>'
         f'<div class="pied__col"><h2 class="pied__titre">Coordonnées</h2><p>23 rue Félix Guyon<br>97400 Saint-Denis, La Réunion<br>'
