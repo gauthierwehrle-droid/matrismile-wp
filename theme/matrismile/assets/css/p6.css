@@ -45,7 +45,7 @@ html:has(.p6) { overflow-x: clip; }
 .p6-diapo__vue { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; opacity: 0; scale: 1.08; transition: opacity 1.6s ease, scale 8s linear; }
 .p6-diapo__vue.est-active { opacity: 1; scale: 1; }
 .p6-diapo__voile { position: absolute; inset: 0; background:
-	linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .9) 22%, rgba(255, 255, 255, .55) 40%, rgba(255, 255, 255, 0) 58%),
+	linear-gradient(90deg, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .95) 30%, rgba(255, 255, 255, .85) 44%, rgba(255, 255, 255, .45) 56%, rgba(255, 255, 255, 0) 70%),
 	linear-gradient(0deg, #fff 0%, rgba(255, 255, 255, 0) 30%),
 	radial-gradient(45% 70% at 12% 40%, rgba(255, 255, 255, .55), transparent 70%); }
 .p6-diapo__nav { position: absolute; right: max(var(--marge), calc(50% - var(--largeur) / 2)); bottom: clamp(7.5rem, 13vw, 10rem); display: flex; gap: .5rem; z-index: 2; }
@@ -60,10 +60,10 @@ html:has(.p6) { overflow-x: clip; }
 @keyframes p6-jauge { from { scale: 0 1; } to { scale: 1 1; } }
 
 .p6-ouverture__texte > * { max-width: 600px; }
-.p6-ouverture h1, .p6-ouverture .chapo { text-shadow: 0 0 30px rgba(255, 255, 255, .8); }
+.p6-ouverture h1, .p6-ouverture .chapo { text-shadow: 0 0 24px #fff, 0 0 8px rgba(255, 255, 255, .9); }
 .p6-ouverture h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; }
 .p6-ouverture h1 em { display: block; }
-.p6-ouverture .chapo { margin-top: 1.5rem; font-size: 1.08rem; color: var(--encre-douce); max-width: 54ch; }
+.p6-ouverture .chapo { margin-top: 1.5rem; font-size: 1.08rem; color: #2A3A52; max-width: 54ch; }
 .p6-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 2.1rem; }
 .p6-actions .wp-block-buttons { margin: 0 !important; }
 .p6-appel { display: inline-flex; align-items: center; gap: .85rem; text-decoration: none; padding: .6rem 1.2rem .6rem .6rem; border-radius: 999px; background: rgba(255, 255, 255, .7); backdrop-filter: blur(10px); border: 1px solid var(--trait); transition: border-color .3s, transform .3s var(--sortie); }
