@@ -30,7 +30,7 @@ MENU = [
     ("Contact", "/contact/", []),
 ]
 
-HERO_H1 = "Cabinet dentaire Matrismile à Saint-Denis, La Réunion (974)"
+HERO_H1 = "Cabinet dentaire Matrismile à Saint-Denis, La Réunion"
 HERO_TXT = ("Le cabinet Matrismile vous accueille rue Félix Guyon, à Saint-Denis, pour l'ensemble de vos soins dentaires, "
             "du suivi régulier aux traitements les plus complets : esthétique, prothèses, implants, soins des gencives "
             "et traitements de canal.")

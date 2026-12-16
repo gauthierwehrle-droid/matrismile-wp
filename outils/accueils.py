@@ -67,7 +67,7 @@ def insec(t):
 
 
 def h1_avec_accent():
-    return h(insec('Cabinet dentaire Matrismile <em>à Saint-Denis, La Réunion (974)</em>'), 1)
+    return h(insec('Cabinet dentaire Matrismile <em>à Saint-Denis, La Réunion</em>'), 1)
 
 
 def equipe_une(pfx, nom_section, titre="Les praticiens du cabinet", surtitre=None, lien="fleche"):
@@ -432,7 +432,7 @@ def proposition_5():
         brut('<div class="p5-brume" aria-hidden="true"><i></i><i></i><i></i></div>'),
         groupe([
             p(f'<span class="pastille__point"></span>{C.PASTILLE}', "pastille"),
-            h(insec('Cabinet dentaire Matrismile <em>à Saint-Denis, La Réunion (974)</em>'), 1),
+            h(insec('Cabinet dentaire Matrismile <em>à Saint-Denis, La Réunion</em>'), 1),
             p(escape(C.HERO_TXT), "chapo"),
             boutons([("Prendre rendez-vous", "/nouveaux-patients/", None), (f"Appeler le {C.TEL}", C.TEL_URL, "is-style-outline")]),
             brut(f'<div class="p5-equipe-mini"><span class="p5-avatars">{avatars}</span><span><strong>Six chirurgiens-dentistes</strong> exercent ensemble au cabinet</span></div>'),
@@ -536,7 +536,7 @@ def proposition_6():
              '</div>'),
         groupe([
             p("Cabinet de chirurgiens-dentistes · Saint-Denis, La Réunion", "p6-surtitre"),
-            h(insec('Cabinet dentaire Matrismile <em>à Saint-Denis, La Réunion (974)</em>'), 1),
+            h(insec('Cabinet dentaire Matrismile <em>à Saint-Denis, La Réunion</em>'), 1),
             p(escape(C.HERO_TXT), "chapo"),
         ], "p6-ouverture__texte dedans"),
     ], "p6-ouverture", "section", "1. Ouverture"))
