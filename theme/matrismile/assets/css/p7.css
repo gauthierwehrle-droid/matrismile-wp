@@ -5,3 +5,12 @@
 .p7 mark.a-confirmer { background: rgba(124, 196, 240, .22); color: var(--encre); }
 .p7 .menu__sous a:hover { background: rgba(124, 196, 240, .12); color: var(--accent-2); }
 .p7 .wp-block-button:not(.is-style-outline) > .wp-block-button__link, .p7 .btn--primaire { box-shadow: 0 12px 30px -14px rgba(124, 196, 240, .55); }
+
+/* Très grand écran (16/12) : barre de navigation plus large et aérée, texte du héros calé sur le bord gauche du logo. */
+@media (min-width: 100em) {
+	.p7 { --marge-large: clamp(3rem, 4.5vw, 6rem); }
+	.p7 .entete__barre, .p7 .p2-ouverture__texte { width: min(100% - 2 * var(--marge-large), 1840px); }
+	.p7 .entete__barre { gap: 2.5rem; }
+	.p7 .menu__liste { gap: 1rem; }
+	.p7 .entete__actions { gap: 1.5rem; }
+}
