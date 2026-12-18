@@ -12,7 +12,7 @@
 
 /* Échelle : sur ordinateur, le rendu à 100 % correspond à l'ancien rendu à 80 % (demande du 16/12).
    Les unités vw/vh de mise en page sont divisées par --zoom pour rester calées sur l'écran. */
-@media (min-width: 64em) { html { zoom: .8; --zoom: .8; } }
+@media (min-width: 64em) { html { zoom: .8; } :root { --zoom: .8; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
